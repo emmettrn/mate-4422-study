@@ -6,29 +6,29 @@
 <title>MATE 4422 Ceramics Final Study Guide</title>
 <meta name="claude:search" content="A long study guide for a ceramic and glass materials course final, with rendered equations, tables and worked problems on bonding, crystal structures, point defects, advanced ceramics, fracture, Weibull statistics and creep. Section links run across the top; it reads like a condensed formula sheet.">
 <link rel="stylesheet" href="../style.css">
+<meta name="description" content="MATE 4422 ceramics final study guide: equations, worked problems, traps and short answers.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+  onload="renderMathInElement(document.querySelector('article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.afterMath&&window.afterMath()"></script>
 </head>
 <body>
-<header>
+<header class="guide-head">
   <div class="wrap">
-    <p class="sub" style="margin:0 0 4px"><a href="../">&larr; All materials</a></p>
+    <p class="back"><a href="../">&larr; All materials and search</a></p>
     <h1>MATE 4422 Ceramics Final Study Guide</h1>
-    <nav class="toc">
-      <a href="#last-hour">Last hour summary</a>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap"><a href="#last-hour">Last hour summary</a>
       <a href="#s1">1. Mechanical response</a>
       <a href="#s2">2. Bonding and properties</a>
       <a href="#s3">3. Structures and defects</a>
       <a href="#s4">4. Advanced ceramics</a>
       <a href="#s5">5. Fracture, Weibull, creep</a>
       <a href="#s6">6. Traps and why answers</a>
-      <a href="#s7">7. References</a>
-    </nav>
-  </div>
-</header>
+      <a href="#s7">7. References</a></div></nav>
 <main class="wrap">
+<div class="findbar" id="findbar" hidden><span class="grow" id="findtext"></span><button id="fprev" type="button">Prev</button><button id="fnext" type="button">Next</button><button id="fclear" type="button">Clear</button></div>
 <article class="doc">
 
 <p>This guide condenses the 19-page open-notes reference into topics, equations and worked problem types.</p>
@@ -327,6 +327,81 @@ $$\dot\varepsilon_{ss}=A\,\sigma^n\,d^{-p}\exp\!\left(-\frac{Q}{RT}\right)$$
 </table>
 </article>
 </main>
-<footer class="wrap muted"><a href="../">&larr; All materials</a> · Math renders with KaTeX when online; the text still reads offline.</footer>
+<footer class="wrap muted"><a href="../">&larr; All materials</a> · Math renders with KaTeX when online; the text still reads offline. Search terms from the home page are highlighted here.</footer>
+<button id="top" type="button" aria-label="Back to top">&uarr;</button>
+<script>
+{
+  const art = document.querySelector("article");
+  const links = [...document.querySelectorAll("nav.toc a")];
+  const secs = links.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  // highlight the section you're reading in the sticky bar
+  const spy = () => {
+    let cur = secs[0];
+    for (const h of secs) if (h.getBoundingClientRect().top < 120) cur = h;
+    links.forEach(a => {
+      const on = cur && a.hash === "#" + cur.id;
+      if (on && !a.classList.contains("on")) a.scrollIntoView({ block: "nearest", inline: "center" });
+      a.classList.toggle("on", on);
+    });
+    document.getElementById("top").classList.toggle("show", scrollY > 600);
+  };
+  addEventListener("scroll", spy, { passive: true });
+  document.getElementById("top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+  // ?q= from the home page search: highlight every match and step through them
+  const raw = new URLSearchParams(location.search).get("q") || "";
+  const terms = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(t => t.length > 1);
+  const ACC = { a: "aàáâäã", e: "eèéêë", i: "iìíîï", o: "oòóôöõ", u: "uùúûü", c: "cç", n: "nñ" };
+  const termRe = t => [...t].map(c => ACC[c] ? "[" + ACC[c] + "]" : c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("");
+  let marks = [], i = 0, done = false;
+  const go = n => {
+    if (!marks.length) return;
+    marks[i]?.classList.remove("cur");
+    i = (n + marks.length) % marks.length;
+    marks[i].classList.add("cur");
+    marks[i].scrollIntoView({ block: "center" });
+    document.getElementById("findtext").textContent = "Match " + (i + 1) + " of " + marks.length + " for \u201c" + raw + "\u201d";
+  };
+  window.afterMath = () => {
+    if (done) return; done = true;
+    if (terms.length) {
+      const re = new RegExp("(" + terms.map(termRe).join("|") + ")", "gi");
+      const walk = document.createTreeWalker(art, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+        n.parentElement.closest(".katex, script, style, mark") ? NodeFilter.FILTER_REJECT :
+        (re.lastIndex = 0, re.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+      const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+      for (const n of nodes) {
+        const frag = document.createDocumentFragment();
+        n.data.split(re).forEach((part, k) => {
+          if (k % 2) { const m = document.createElement("mark"); m.textContent = part; frag.appendChild(m); }
+          else if (part) frag.appendChild(document.createTextNode(part));
+        });
+        n.replaceWith(frag);
+      }
+      marks = [...art.querySelectorAll("mark")];
+      const bar = document.getElementById("findbar");
+      bar.hidden = false;
+      if (!marks.length) document.getElementById("findtext").textContent = "No matches in the guide for \u201c" + raw + "\u201d";
+      else {
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        let first = 0;
+        if (target) { const k = marks.findIndex(m => target.compareDocumentPosition(m) & Node.DOCUMENT_POSITION_FOLLOWING); if (k >= 0) first = k; }
+        go(first);
+      }
+      document.getElementById("fprev").onclick = () => go(i - 1);
+      document.getElementById("fnext").onclick = () => go(i + 1);
+      document.getElementById("fclear").onclick = () => {
+        marks.forEach(m => m.replaceWith(m.textContent)); art.normalize(); marks = [];
+        bar.hidden = true; history.replaceState(null, "", location.pathname + location.hash);
+      };
+      addEventListener("keydown", e => { if (e.key === "Enter" && marks.length && document.activeElement === document.body) go(i + (e.shiftKey ? -1 : 1)); });
+    }
+    spy();
+  };
+  // if the math library can't load (offline), still highlight
+  setTimeout(() => { if (!window.renderMathInElement) window.afterMath(); }, 3000);
+  spy();
+}
+</script>
 </body>
 </html>

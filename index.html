@@ -4,97 +4,187 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MATE 4422 Study Materials</title>
-<meta name="claude:search" content="Home page of MATE 4422 ceramics final exam study materials: links to a study guide and searchable lecture notes, plus a gallery of eight study sheet images that open full size. A filter box narrows the list by topic, like Weibull, creep or Pauling's rules.">
+<meta name="claude:search" content="Home page of MATE 4422 ceramics final exam study materials: one search box that searches the study guide, every lecture slide and the study sheets at once, plus links to guide sections and a gallery of eight study sheet images that open full size.">
+<meta name="description" content="MATE 4422 Ceramic and Glass Materials Systems: study guide, searchable lecture notes and study sheets.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
     <h1>MATE 4422: Ceramic and Glass Materials Systems</h1>
-    <p class="sub">Final exam study materials</p>
-    <input id="q" type="search" placeholder="Filter materials (e.g. weibull, creep, pauling)" autocomplete="off">
+    <p class="sub">Final exam study guide, lecture notes and study sheets in one place.</p>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Search everything: weibull, schottky, perovskite, creep…" autocomplete="off" aria-label="Search all materials">
+    </div>
+    <p class="hint" id="hint">Searches the study guide, all lecture slides and the sheets. Press <kbd>/</kbd> to jump here.</p>
   </div>
 </header>
+
 <main class="wrap">
-  <section>
-    <h2>Study guide and notes</h2>
-    <div id="docs" class="cards"></div>
-  </section>
-  <section>
-    <h2>Study sheets</h2>
-    <div id="sheets" class="grid"></div>
-  </section>
-  <section id="files-section" hidden>
-    <h2>Other files</h2>
-    <div id="files" class="cards"></div>
-  </section>
-  <p id="none" class="muted" hidden>Nothing matches that filter.</p>
+  <div id="browse">
+    <section>
+      <h2>Start here</h2>
+      <div id="docs" class="cards"></div>
+    </section>
+    <section>
+      <h2>Jump into the guide</h2>
+      <div class="chips" id="chips"></div>
+    </section>
+    <section>
+      <h2>Study sheets</h2>
+      <div id="sheets" class="grid"></div>
+    </section>
+    <section id="files-section" hidden>
+      <h2>Other files</h2>
+      <div id="files" class="cards"></div>
+    </section>
+  </div>
+
+  <div id="results" hidden>
+    <section id="r-guide"><h2>Study guide <span class="count"></span></h2><div class="list"></div></section>
+    <section id="r-items"><h2>Sheets and files <span class="count"></span></h2><div class="grid small"></div></section>
+    <section id="r-slides"><h2>Lecture slides <span class="count"></span></h2><div class="list"></div><p class="more"></p></section>
+    <p id="none" class="muted" hidden>Nothing matches. Try fewer or shorter words.</p>
+  </div>
 </main>
+
 <div id="lightbox" hidden>
   <button id="lb-close" aria-label="Close">&times;</button>
   <button id="lb-prev" aria-label="Previous">&#8249;</button>
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
   <button id="lb-next" aria-label="Next">&#8250;</button>
 </div>
-<footer class="wrap muted">Emmett Normand · Cal Poly Materials Engineering</footer>
+
+<footer class="wrap muted">Emmett Normand · Cal Poly Materials Engineering · <a href="https://github.com/emmettrn/mate-4422-study">Source on GitHub</a></footer>
+
 <script src="materials.js"></script>
 <script>
-(function () {
+{
   const M = window.MATERIALS || [];
-  const docs = document.getElementById("docs");
-  const sheets = document.getElementById("sheets");
-  const files = document.getElementById("files");
-  const filesSection = document.getElementById("files-section");
-  const none = document.getElementById("none");
-  const q = document.getElementById("q");
-  let visibleSheets = [];
+  const $ = id => document.getElementById(id);
+  const q = $("q");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  function esc(s) { const d = document.createElement("div"); d.textContent = s || ""; return d.innerHTML; }
+  // ---------- browse view ----------
+  const sheetsAll = M.filter(m => m.kind === "sheet");
+  const card = m => '<a class="card ' + esc(m.kind) + '" href="' + esc(m.href) + '"><strong>' + esc(m.title) + '</strong><span>' + esc(m.desc) + '</span></a>';
+  const thumb = (m, i) => '<a class="thumb" href="' + esc(m.href) + '" data-i="' + i + '"><img loading="lazy" src="' + esc(m.href) + '" alt="' + esc(m.title) + '"><span>' + esc(m.title) + '</span></a>';
+  $("docs").innerHTML = M.filter(m => m.kind === "guide" || m.kind === "notes").map(card).join("");
+  $("sheets").innerHTML = sheetsAll.map(thumb).join("");
+  const others = M.filter(m => m.kind === "file");
+  $("files").innerHTML = others.map(card).join("");
+  $("files-section").hidden = !others.length;
 
-  function render() {
-    const term = q.value.trim().toLowerCase();
-    const match = m => !term || (m.title + " " + (m.desc || "") + " " + (m.tags || "")).toLowerCase().includes(term);
-    const shown = M.filter(match);
-    docs.innerHTML = ""; sheets.innerHTML = ""; files.innerHTML = "";
-    visibleSheets = shown.filter(m => m.kind === "sheet");
-    shown.forEach(m => {
-      if (m.kind === "sheet") {
-        const i = visibleSheets.indexOf(m);
-        const a = document.createElement("a");
-        a.className = "thumb"; a.href = m.href;
-        a.innerHTML = '<img loading="lazy" src="' + esc(m.href) + '" alt="' + esc(m.title) + '"><span>' + esc(m.title) + '</span>';
-        a.addEventListener("click", e => { e.preventDefault(); openLb(i); });
-        sheets.appendChild(a);
-      } else {
-        const a = document.createElement("a");
-        a.className = "card " + m.kind; a.href = m.href;
-        a.innerHTML = '<strong>' + esc(m.title) + '</strong><span>' + esc(m.desc) + '</span>';
-        (m.kind === "file" ? files : docs).appendChild(a);
-      }
-    });
-    filesSection.hidden = !files.children.length;
-    none.hidden = shown.length > 0;
-  }
-
-  const lb = document.getElementById("lightbox"), img = document.getElementById("lb-img"), cap = document.getElementById("lb-cap");
+  // ---------- lightbox ----------
+  const lb = $("lightbox"), img = $("lb-img"), cap = $("lb-cap");
   let cur = 0;
-  function openLb(i) { cur = i; show(); lb.hidden = false; }
-  function show() { const m = visibleSheets[cur]; img.src = m.href; img.alt = m.title; cap.innerHTML = '<a href="' + esc(m.href) + '" target="_blank" rel="noopener">' + esc(m.title) + ' (full size)</a>'; }
-  function step(d) { cur = (cur + d + visibleSheets.length) % visibleSheets.length; show(); }
-  document.getElementById("lb-close").onclick = () => lb.hidden = true;
-  document.getElementById("lb-prev").onclick = () => step(-1);
-  document.getElementById("lb-next").onclick = () => step(1);
+  const show = () => { const m = sheetsAll[cur]; img.src = m.href; img.alt = m.title; cap.innerHTML = '<a href="' + esc(m.href) + '" target="_blank" rel="noopener">' + esc(m.title) + ' (open full size)</a> · ' + (cur + 1) + ' of ' + sheetsAll.length; };
+  const openLb = i => { cur = i; show(); lb.hidden = false; };
+  const step = d => { cur = (cur + d + sheetsAll.length) % sheetsAll.length; show(); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".thumb[data-i]");
+    if (a) { e.preventDefault(); openLb(+a.dataset.i); }
+  });
+  $("lb-close").onclick = () => lb.hidden = true;
+  $("lb-prev").onclick = () => step(-1);
+  $("lb-next").onclick = () => step(1);
   lb.addEventListener("click", e => { if (e.target === lb) lb.hidden = true; });
+  let tx = null;
+  lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
+  lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+
   document.addEventListener("keydown", e => {
-    if (lb.hidden) return;
-    if (e.key === "Escape") lb.hidden = true;
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
+    if (!lb.hidden) {
+      if (e.key === "Escape") lb.hidden = true;
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+      return;
+    }
+    if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    if (e.key === "Escape" && document.activeElement === q) { q.value = ""; run(); }
   });
 
-  q.addEventListener("input", render);
-  render();
-})();
+  // ---------- search index (read from the guide and notes pages, no build step) ----------
+  let guide = [], slides = [], loaded = false, guideBase = "", notesBase = "";
+  const GREEK = { sigma: "σ", pi: "π", eta: "η", tau: "τ", varepsilon: "ε", epsilon: "ε", gamma: "γ", alpha: "α", nu: "ν", kappa: "κ", rho: "ρ", Delta: "Δ", phi: "φ", lambda: "λ", mu: "μ", delta: "δ", sqrt: "√", bullet: "•", approx: "≈", times: "×", propto: "∝", ell: "ℓ", cdot: "·", rightarrow: "→", sum: "Σ" };
+  const tex = t => t.replace(/\\(text|mathrm)\{([^}]*)\}/g, "$2").replace(/\\([A-Za-z]+)/g, (m, w) => GREEK[w] ?? "").replace(/[{}]/g, "").replace(/\\[,;!]/g, " ");
+  const clean = t => tex(t.replace(/\$\$[\s\S]*?\$\$/g, " ").replace(/\\\(|\\\)/g, "")).replace(/\s+/g, " ").trim();
+  const textOf = el => { el.querySelectorAll("td, th, li, p, tr").forEach(x => x.append(" ")); return el.textContent; };
+
+  async function load() {
+    const guideItem = M.find(m => m.kind === "guide");
+    const notesItem = M.find(m => m.kind === "notes");
+    const jobs = [];
+    if (guideItem) jobs.push(fetch(guideItem.href).then(r => r.text()).then(html => {
+      const art = new DOMParser().parseFromString(html, "text/html").querySelector("article");
+      if (!art) return;
+      guideBase = guideItem.href;
+      let sec = null;
+      for (const el of art.children) {
+        if (el.tagName === "H2") { sec = { id: el.id, title: el.textContent.trim(), text: "" }; guide.push(sec); }
+        else if (sec) sec.text += " " + textOf(el);
+      }
+      guide.forEach(s => s.text = clean(s.text));
+      $("chips").innerHTML = guide.map(s => '<a class="chip" href="' + esc(guideBase + "#" + s.id) + '">' + esc(s.title) + '</a>').join("");
+    }));
+    if (notesItem) jobs.push(fetch(notesItem.href).then(r => r.text()).then(html => {
+      notesBase = notesItem.href;
+      const m = html.match(/const SLIDES = (\[[\s\S]*?\]);\s*\n/);
+      if (m) slides = JSON.parse(m[1]);
+    }));
+    await Promise.allSettled(jobs);
+    loaded = true;
+    if (!guide.length && !slides.length) $("hint").textContent = "Full-text search needs the site to be served (GitHub Pages or a local server). Title search still works.";
+    $("chips").closest("section").hidden = !guide.length;
+    run();
+  }
+
+  const fold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ACC = { a: "aàáâäã", e: "eèéêë", i: "iìíîï", o: "oòóôöõ", u: "uùúûü", c: "cç", n: "nñ" };
+  const termRe = t => [...t].map(c => ACC[c] ? "[" + ACC[c] + "]" : reEsc(c)).join("");
+  function snippet(text, terms, len = 220) {
+    const re = new RegExp(terms.map(termRe).join("|"), "i");
+    const at = text.search(re);
+    const start = Math.max(0, at - 70);
+    const s = (start > 0 ? "…" : "") + text.slice(start, start + len) + (start + len < text.length ? "…" : "");
+    return s.split(new RegExp("(" + terms.map(termRe).join("|") + ")", "gi")).map((p, k) => k % 2 ? "<mark>" + esc(p) + "</mark>" : esc(p)).join("");
+  }
+  const hits = (hay, terms) => { const h = fold(hay); return terms.every(t => h.includes(t)); };
+  const score = (hay, terms) => { const h = fold(hay); return terms.reduce((n, t) => n + h.split(t).length - 1, 0); };
+  const setSect = (id, n) => { const el = $(id); el.hidden = !n; el.querySelector(".count").textContent = n ? "(" + n + ")" : ""; return el; };
+
+  function run() {
+    const raw = q.value.trim();
+    const terms = fold(raw).split(/\s+/).filter(Boolean);
+    $("browse").hidden = !!terms.length;
+    $("results").hidden = !terms.length;
+    history.replaceState(null, "", terms.length ? "?q=" + encodeURIComponent(raw) : location.pathname);
+    if (!terms.length) return;
+    const qs = "?q=" + encodeURIComponent(raw);
+
+    const g = guide.filter(s => hits(s.title + " " + s.text, terms)).sort((a, b) => (score(b.title, terms) * 5 + score(b.text, terms)) - (score(a.title, terms) * 5 + score(a.text, terms)));
+    const it = M.filter(m => hits(m.title + " " + (m.desc || "") + " " + (m.tags || ""), terms));
+    const sl = slides.filter(s => hits(s.title + " " + s.section + " " + s.text, terms));
+
+    setSect("r-guide", g.length).querySelector(".list").innerHTML = g.map(s =>
+      '<a class="hit" href="' + esc(guideBase + qs + "#" + s.id) + '"><strong>' + esc(s.title) + '</strong><span>' + snippet(s.text, terms) + '</span></a>').join("");
+    setSect("r-items", it.length).querySelector(".grid").innerHTML = it.map(m =>
+      m.kind === "sheet" ? thumb(m, sheetsAll.indexOf(m)) : card(m)).join("");
+    const SHOW = 25;
+    const sEl = setSect("r-slides", sl.length);
+    sEl.querySelector(".list").innerHTML = sl.slice(0, SHOW).map(s =>
+      '<a class="hit" href="' + esc(notesBase + qs) + '"><strong>' + esc(s.title) + '</strong><em>Slide ' + esc(s.page) + ' · ' + esc(s.section) + '</em><span>' + snippet(String(s.text).replace(/\s+/g, " "), terms, 180) + '</span></a>').join("");
+    sEl.querySelector(".more").innerHTML = sl.length > SHOW ? '<a href="' + esc(notesBase + qs) + '">See all ' + sl.length + ' matching slides in the notes →</a>' : "";
+    $("none").hidden = !loaded || !!(g.length + it.length + sl.length);
+  }
+
+  q.addEventListener("input", run);
+  const start = new URLSearchParams(location.search).get("q");
+  if (start) q.value = start;
+  run();
+  load();
+}
 </script>
 </body>
 </html>

@@ -137,7 +137,8 @@
 <body>
 <header>
   <div class="header-inner">
-    <h1>MATE 4422: Ceramic &amp; Glass Materials Systems &mdash; Offline Searchable Notes</h1>
+    <p style="margin:0 0 6px;font-size:.9rem"><a href="../" style="color:#fff;opacity:.9">&larr; All materials and search</a></p>
+<h1>MATE 4422: Ceramic &amp; Glass Materials Systems &mdash; Offline Searchable Notes</h1>
     <div class="controls">
       <input id="search" type="search" placeholder="Search all 186 slides (e.g. Weibull, Pauling, creep, MoS2, 3-point bending)..." autofocus>
       <select id="sectionFilter">
@@ -213,6 +214,8 @@ function render() {
   `).join('');
 }
 
+const _q = new URLSearchParams(location.search).get('q');
+if (_q) searchEl.value = _q;
 searchEl.addEventListener('input', render);
 filterEl.addEventListener('change', render);
 render();
