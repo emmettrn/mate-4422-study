@@ -37,6 +37,7 @@
 
 <h2 id="last-hour">Last hour summary</h2>
 <p>If you read one page, read this one: the formulas below cover nearly every calculation on the topic list.</p>
+<p class="note">Each formula here is explained symbol by symbol, with units, when to use it and a worked number, in its own section below.</p>
 <table>
 <thead><tr><th>Question asks for</th><th>Use</th></tr></thead>
 <tbody>
@@ -64,6 +65,16 @@ $$Q=\frac{R\ln(\dot\varepsilon_2/\dot\varepsilon_1)}{1/T_1-1/T_2}$$
 <p><strong>Constants:</strong> \(k = 8.617\times10^{-5}\) eV/K \(= 1.381\times10^{-23}\) J/K; \(R = 8.314\) J/(mol·K); \(N_A = 6.022\times10^{23}\); \(e = 1.602\times10^{-19}\) C; \(hc = 1240\) eV·nm; \(L_0 = 2.44\times10^{-8}\) W·Ω/K²; 1 eV/atom = 96.5 kJ/mol; 10 P = 1 Pa·s.</p>
 <p><strong>Radius ratio limits:</strong> below 0.155 CN 2; 0.155 to 0.225 CN 3; 0.225 to 0.414 CN 4; 0.414 to 0.732 CN 6; 0.732 to 1.0 CN 8; 1.0 and up CN 12.</p>
 <p><strong>Glass viscosity points (Pa·s):</strong> melting 10, working \(10^3\), softening \(4\times10^6\), annealing \(10^{12}\), strain \(3\times10^{13}\).</p>
+<table>
+<thead><tr><th>Point</th><th>\(\eta\) (Pa·s)</th><th>What happens there</th></tr></thead>
+<tbody>
+<tr><td>Melting</td><td>10</td><td>Fluid enough to melt, mix and remove bubbles</td></tr>
+<tr><td>Working</td><td>\(10^3\)</td><td>Easy to form (pressing, blowing, drawing)</td></tr>
+<tr><td>Softening</td><td>\(4\times10^6\)</td><td>Hottest the finished piece can be handled without sagging</td></tr>
+<tr><td>Annealing</td><td>\(10^{12}\)</td><td>Internal stresses relax in minutes</td></tr>
+<tr><td>Strain</td><td>\(3\times10^{13}\)</td><td>Below this it breaks before it flows; stresses are locked in</td></tr>
+</tbody>
+</table>
 <p><strong>Five traps:</strong></p>
 <ol>
 <li>Temperatures in kelvin for every exponential, and creep onset at about 0.4 to 0.5 \(T_m\) in kelvin.</li>
@@ -89,23 +100,138 @@ $$Q=\frac{R\ln(\dot\varepsilon_2/\dot\varepsilon_1)}{1/T_1-1/T_2}$$
 </table>
 <p><strong>Elastic</strong></p>
 $$\sigma=E\varepsilon\qquad \tau=G\gamma\qquad G=\frac{E}{2(1+\nu)}\qquad U=\frac{\sigma^2}{2E}$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma\): normal stress, force per area (Pa; MPa = N/mm²)</li>
+<li>\(\varepsilon\): normal strain, change in length over original length (no units)</li>
+<li>\(E\): Young’s modulus, the stiffness (GPa)</li>
+<li>\(\tau\), \(\gamma\), \(G\): the shear versions: shear stress (Pa), shear strain (radians, no units), shear modulus (GPa)</li>
+<li>\(\nu\): Poisson’s ratio, sideways shrinkage over lengthwise stretch, \(\varepsilon_x=-\nu\varepsilon_z\) (no units, ceramics about 0.2 to 0.3)</li>
+<li>\(U\): stored elastic energy per volume (J/m³)</li>
+</ul>
+<p><b>Use it when:</b> the strain comes back instantly and completely when the load is removed. Ceramics stay elastic right up to fracture at room temperature.</p>
+<p><b>Watch out:</b> keep units matched (MPa with MPa, GPa with GPa). Some materials are elastic but not linear (rubber, some glasses at high strain), so \(\sigma=E\varepsilon\) only holds in the straight part of the curve. Resilience \(\sigma_y^2/2E\) is the energy to yield, toughness is the whole area under the curve to fracture, and \(K_{Ic}\) is resistance to a crack growing from a flaw. For ceramics resilience and toughness are nearly the same, because there is almost no plastic area.</p>
+<p><b>Quick example:</b> Al₂O₃ with \(E = 370\) GPa at 300 MPa: \(\varepsilon = 300/370000 = 8.1\times10^{-4}\) (0.08%). \(U = (300\times10^6)^2/(2\times370\times10^9) = 1.2\times10^5\) J/m³. With \(\nu = 0.22\), \(G = 370/2.44 = 152\) GPa.</p>
+</div>
 <p><strong>Plastic</strong> (rare in ceramics at room temperature because few slip systems and strong directional bonds):</p>
 $$\tau_{RSS}=\sigma\cos\phi\cos\lambda\qquad U_r=\frac{\sigma_y^2}{2E}$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\tau_{RSS}\): resolved shear stress, the part of the load that pushes along one slip system (MPa)</li>
+<li>\(\sigma\): applied tensile or compressive stress (MPa)</li>
+<li>\(\phi\): angle between the load axis and the slip plane normal; \(\lambda\): angle between the load axis and the slip direction</li>
+<li>\(U_r\): modulus of resilience, the elastic energy per volume up to yield (J/m³); \(\sigma_y\) yield stress</li>
+</ul>
+<p><b>Use it when:</b> you need to know whether a slip system will move: slip starts when \(\tau_{RSS}\) reaches the critical resolved shear stress.</p>
+<p><b>Watch out:</b> \(\cos\phi\cos\lambda\) (the Schmid factor) is at most 0.5, at 45°. If the load is parallel or perpendicular to the slip plane, \(\tau_{RSS} = 0\) and that system never slips.</p>
+<p><b>Quick example:</b> \(\sigma = 100\) MPa with \(\phi = \lambda = 45°\) gives \(\tau_{RSS} = 100\times0.5 = 50\) MPa. With \(\phi = 60°\), \(\lambda = 30°\): \(100\times0.5\times0.866 = 43\) MPa.</p>
+<p class="bgnote"><span class="bg">General background</span> A polycrystal needs five independent slip systems to deform without cracking (von Mises). Ionic ceramics like MgO have fewer at room temperature, so grains cannot follow each other and the part cracks first.</p>
+</div>
 <p><strong>Viscous</strong></p>
 $$\tau=\eta\dot\gamma\;(\text{Newtonian})\qquad \tau=K\dot\gamma^{\,n}\;(n<1\ \text{shear thinning},\ n>1\ \text{thickening})$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\tau\): shear stress (Pa)</li>
+<li>\(\eta\): viscosity, resistance to flow (Pa·s; 1 Pa·s = 10 poise; water is about \(10^{-3}\) Pa·s)</li>
+<li>\(\dot\gamma\): shear rate, how fast the shear strain grows (s⁻¹)</li>
+<li>\(K\): consistency index (Pa·sⁿ); \(n\): flow behavior index (no units)</li>
+</ul>
+<p><b>Use it when:</b> the material flows at any stress and the strain keeps growing with time (glass melts, slips, slurries, pastes).</p>
+<p><b>Watch out:</b> pulling (elongational) viscosity of a Newtonian liquid is 3 times its shear viscosity (Trouton), so use \(3\eta\) when a glass fiber or gob is stretched. Viscosity depends on time too: thixotropic materials thin while being sheared and recover at rest; rheopectic ones do the opposite.</p>
+<p><b>Quick example:</b> \(\eta = 10^3\) Pa·s (glass at its working point) at \(\dot\gamma = 10\) s⁻¹ gives \(\tau = 10^4\) Pa. A slip with \(n = 0.5\) sheared 4 times faster has an apparent viscosity \(\tau/\dot\gamma\) that drops by \(4^{0.5} = 2\).</p>
+</div>
 $$\eta=\eta_0\exp\!\left(\frac{Q}{RT}\right)\qquad \log\eta=A+\frac{B}{T-T_0}\;(\text{VFT})$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\eta_0\): pre-exponential constant (Pa·s)</li>
+<li>\(Q\): activation energy for viscous flow (J/mol); \(R = 8.314\) J/(mol·K); \(T\): temperature (K)</li>
+<li>VFT: \(A\), \(B\) fitted constants, \(T_0\) the temperature where viscosity would go to infinity (K)</li>
+</ul>
+<p><b>Use it when:</b> you need viscosity at another temperature. Arrhenius works over a narrow range; VFT fits a glass from melt to near \(T_g\).</p>
+<p><b>Watch out:</b> viscosity falls as \(T\) rises, so the exponent is \(+Q/RT\) (the opposite sign from diffusion). Always use kelvin.</p>
+<p><b>Quick example:</b> \(Q = 400\) kJ/mol, heating from 1000 K to 1100 K: \(\eta_1/\eta_2 = \exp[(400000/8.314)(1/1000-1/1100)] = e^{4.37} \approx 79\), so the glass is about 79 times runnier.</p>
+</div>
 <p><strong>Viscoelastic</strong></p>
 $$\text{Maxwell: }\sigma(t)=\sigma_0e^{-t/\tau_r},\ \tau_r=\frac{\eta}{G}\qquad \text{Kelvin-Voigt: }\varepsilon(t)=\frac{\sigma_0}{E}\left(1-e^{-t/\tau}\right)$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma_0\): stress at the start of the hold (MPa); \(\sigma(t)\): stress after time \(t\) (s)</li>
+<li>\(\tau_r = \eta/G\) (or \(\eta/E\)): relaxation time (s), viscosity over modulus</li>
+<li>Kelvin-Voigt: \(\varepsilon(t)\) strain under a constant stress \(\sigma_0\); \(\tau = \eta/E\) retardation time (s); \(\sigma_0/E\) the final strain</li>
+</ul>
+<p><b>Use it when:</b> Maxwell for stress relaxation (strain held fixed, stress decays). Kelvin-Voigt for delayed elastic creep and full recovery (stress held fixed, strain creeps up to a limit).</p>
+<p><b>Watch out:</b> Maxwell cannot recover after unloading and Kelvin-Voigt has no instant elastic jump, so a real curve with both needs the two combined. After one time constant Maxwell stress is down to 37%; Kelvin-Voigt strain is up to 63% of its final value (95% after \(3\tau\)).</p>
+<p><b>Quick example:</b> Maxwell with \(\tau_r = 33\) s and \(\sigma_0 = 10\) MPa: after 100 s, \(\sigma = 10e^{-3} = 0.5\) MPa.</p>
+</div>
 <p>Dynamic tests: \(E'\) is the stored (elastic) part, \(E''\) the lost (viscous) part, and \(\tan\delta = E''/E'\).</p>
+<table>
+<thead><tr><th>Test</th><th>What is held, what is measured</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td>Stress relaxation</td><td>Hold strain, watch stress fall</td><td>Relaxation time \(\tau_r\) (Maxwell)</td></tr>
+<tr><td>Creep</td><td>Hold stress, watch strain grow</td><td>Creep rate, retardation time (Kelvin-Voigt)</td></tr>
+<tr><td>DMA</td><td>Oscillating stress or strain</td><td>\(E'\), \(E''\), \(\tan\delta\) versus temperature or frequency</td></tr>
+</tbody>
+</table>
+$$E'=\frac{\sigma_0}{\varepsilon_0}\cos\delta\qquad E''=\frac{\sigma_0}{\varepsilon_0}\sin\delta\qquad |E^*|=\frac{\sigma_0}{\varepsilon_0}=\sqrt{E'^2+E''^2}\qquad W=\pi E''\varepsilon_0^2$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma_0\), \(\varepsilon_0\): stress and strain amplitudes of the oscillation (MPa, no units)</li>
+<li>\(\delta\): phase lag between stress and strain (0° purely elastic, 90° purely viscous)</li>
+<li>\(E'\) storage modulus (energy stored and returned), \(E''\) loss modulus (energy turned to heat), \(|E^*|\) complex modulus (all GPa)</li>
+<li>\(W\): energy lost per cycle per volume (J/m³)</li>
+</ul>
+<p><b>Use it when:</b> a DMA question gives amplitudes and a phase angle, or asks how much energy damps out each cycle.</p>
+<p><b>Watch out:</b> \(\tan\delta = E''/E'\) peaks at \(T_g\) for glasses and polymers. Convert degrees to radians only if your calculator needs it for sin and cos.</p>
+<p><b>Quick example:</b> \(\sigma_0/\varepsilon_0 = 2\) GPa and \(\delta = 10°\): \(E' = 1.97\) GPa, \(E'' = 0.35\) GPa, \(\tan\delta = 0.18\). With \(\varepsilon_0 = 0.001\), \(W = \pi(0.35\times10^9)(10^{-6}) \approx 1100\) J/m³ per cycle.</p>
+</div>
 <p><strong>Worked approach, glass annealing.</strong> At the annealing point \(\eta = 10^{12}\) Pa·s, and with \(G \approx 30\) GPa for soda-lime glass, \(\tau_r = \eta/G \approx 10^{12}/(3\times10^{10}) \approx 33\) s. Residual stress relaxes in minutes, which is why annealing holds near this point. At the strain point (\(3\times10^{13}\) Pa·s) \(\tau_r\) is about 30 times longer, so stress is effectively frozen in.</p>
 <p><strong>Bingham and elasto-visco-plastic</strong></p>
 $$\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\langle\sigma-\sigma_y\rangle}{\eta}\qquad \langle x\rangle=x\ \text{if}\ x>0,\ \text{else}\ 0$$
+$$\text{Bingham (shear): }\ \dot\gamma=0\ \text{for}\ \tau<\tau_y\qquad \tau=\tau_y+\eta_p\dot\gamma\ \text{for}\ \tau\ge\tau_y$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\dot\varepsilon\): total strain rate (s⁻¹); \(\dot\sigma/E\): the elastic part, from the stress changing</li>
+<li>\(\sigma_y\) or \(\tau_y\): yield stress, below which there is no flow (Pa)</li>
+<li>\(\eta\) or \(\eta_p\): plastic viscosity, the slope above yield (Pa·s)</li>
+<li>\(\langle x\rangle\): Macaulay bracket, equal to \(x\) when positive and 0 otherwise</li>
+</ul>
+<p><b>Use it when:</b> a material holds its shape at rest but flows once pushed hard enough: clay bodies, slurries, pastes, and glaze suspensions.</p>
+<p><b>Watch out:</b> below the yield stress the Bingham part gives zero flow, not slow flow. Only the stress above \(\tau_y\) drives flow.</p>
+<p><b>Quick example:</b> \(\tau_y = 50\) Pa, \(\eta_p = 2\) Pa·s: at 70 Pa, \(\dot\gamma = (70-50)/2 = 10\) s⁻¹. At 40 Pa it does not flow at all.</p>
+</div>
 <p>Clay pastes and slurries behave as Bingham materials: they hold shape until pushed past a yield stress, which is what makes them formable.</p>
 
 <h2 id="s2">2. Bonding and properties</h2>
 <p>Ceramics are mixed ionic-covalent solids, and the bond type explains their high melting points, hardness, brittleness and low electrical conductivity.</p>
 <p><strong>Crystal vs glass:</strong> a crystal has long-range order, a sharp melting point and a volume step at \(T_m\); a glass has only short-range order and a gradual change in slope at \(T_g\).</p>
+<table>
+<thead><tr><th></th><th>Crystal</th><th>Glass</th></tr></thead>
+<tbody>
+<tr><td>Order</td><td>Long-range, repeating unit cell</td><td>Short-range only (same SiO₄ units, random linking)</td></tr>
+<tr><td>On heating</td><td>Sharp melting point \(T_m\), volume step</td><td>Gradual softening, slope change at \(T_g\)</td></tr>
+<tr><td>\(T_g\) depends on</td><td>n/a</td><td>Cooling rate (faster cooling, higher \(T_g\))</td></tr>
+<tr><td>Fracture</td><td>Often along planes (cleavage)</td><td>Conchoidal, no preferred planes</td></tr>
+</tbody>
+</table>
+<p><strong>Polymorphs</strong> are one composition in different crystal structures (quartz, tridymite, cristobalite; tetragonal and monoclinic ZrO₂). <strong>Isomorphs</strong> are different compositions with the same structure (MgO, NiO and FeO in rock salt). <strong>Traditional</strong> ceramics come from natural raw materials like clay (brick, whiteware, porcelain); <strong>advanced</strong> ceramics use pure, synthetic powders for one engineered property (Section 4).</p>
 <p><strong>Percent ionic character</strong> (Pauling electronegativities as in Callister):</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(X_A\), \(X_B\): Pauling electronegativities of the two elements (no units, 0.7 to 4.0)</li>
+<li>\(\%IC\): percent ionic character of the bond (0 to 100%)</li>
+</ul>
+<p><b>Use it when:</b> you need to say whether a bond is mainly ionic or covalent. Above about 50% call it mainly ionic.</p>
+<p><b>Watch out:</b> square the difference and divide by 4 before taking the exponential. Different textbooks give slightly different \(X\) values, so stick to the course table.</p>
+<p><b>Quick example:</b> MgO: \(X_{Mg} = 1.2\), \(X_O = 3.5\), \(\Delta X = 2.3\). \(1-\exp(-2.3^2/4) = 1-e^{-1.32} = 0.73\), so 73% ionic.</p>
+</div>
 <table>
 <thead><tr><th>Compound</th><th>\(\Delta X\)</th><th>%IC</th></tr></thead>
 <tbody>
@@ -119,8 +245,29 @@ $$\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\langle\sigma-\sigma_y\rangle}{\eta
 </tbody>
 </table>
 <p>More covalent means more directional bonds, lower coordination numbers and harder, stiffer solids (SiC, Si₃N₄).</p>
+<p><strong>Bond strength scales with charge over spacing:</strong> \(E_{bond}\propto |Z_C Z_A|/r_0\), where \(Z_C\), \(Z_A\) are the ion charges and \(r_0 = r_C + r_A\) the ion spacing (nm). Higher charges and smaller ions give a deeper energy well, so a higher melting point and modulus and a lower thermal expansion. Example: MgO gives \(2\times2/0.212 = 18.9\) and NaCl \(1\times1/0.283 = 3.5\); MgO melts at 2852 °C and NaCl at 801 °C.</p>
+<table>
+<thead><tr><th>Bond type</th><th>Typical ceramic</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Mostly ionic</td><td>MgO, NaCl, CaF₂</td><td>Non-directional, high CN, cleaves, ionic conduction possible</td></tr>
+<tr><td>Mixed</td><td>Al₂O₃, SiO₂, ZrO₂</td><td>Partly directional, intermediate CN</td></tr>
+<tr><td>Mostly covalent</td><td>SiC, Si₃N₄, diamond</td><td>Directional, CN 4, hardest and stiffest, hard to sinter</td></tr>
+</tbody>
+</table>
 <p><strong>Electrical conduction</strong></p>
 $$\sigma_{el}=\sum_i n_i\,|Z_i|\,e\,\mu_i$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma_{el}\): electrical conductivity (S/m); resistivity is \(\rho = 1/\sigma_{el}\) (Ω·m)</li>
+<li>\(n_i\): number of carriers of type \(i\) per volume (m⁻³)</li>
+<li>\(|Z_i|\): charge number of the carrier (1 for electrons and holes, 2 for an oxygen vacancy)</li>
+<li>\(e = 1.602\times10^{-19}\) C; \(\mu_i\): mobility, drift speed per field (m²/(V·s))</li>
+</ul>
+<p><b>Use it when:</b> any conductor, electronic or ionic. Add one term for each carrier (electrons, holes, ions).</p>
+<p><b>Watch out:</b> ions are far slower than electrons (mobility thousands of times lower) and their hopping is thermally activated, so ionic conductors such as YSZ need roughly 700 °C or more to work well.</p>
+<p><b>Quick example:</b> Oxygen vacancies at \(n = 10^{27}\) m⁻³, \(|Z| = 2\), \(\mu = 10^{-8}\) m²/(V·s): \(\sigma = 10^{27}\times2\times1.602\times10^{-19}\times10^{-8} = 3.2\) S/m, the right order for hot YSZ.</p>
+</div>
 <ul>
 <li><strong>Insulators:</strong> Al₂O₃, SiO₂ (wide band gap, no free carriers).</li>
 <li><strong>Ionic conductors:</strong> YSZ (oxygen vacancies, oxygen sensors and SOFCs) and sodium beta-alumina (Na⁺ in open planes, the Na-S battery near 300 °C).</li>
@@ -128,11 +275,53 @@ $$\sigma_{el}=\sum_i n_i\,|Z_i|\,e\,\mu_i$$
 <li><strong>Semiconductors:</strong> SiC, doped oxides such as p-type Cu₂O.</li>
 </ul>
 $$\mathrm{Y_2O_3}\xrightarrow{\mathrm{ZrO_2}}2\mathrm{Y}_{\mathrm{Zr}}'+V_{\mathrm{O}}^{\bullet\bullet}+3\mathrm{O}_{\mathrm{O}}^{x}$$
+<p><strong>Why YSZ conducts:</strong> each Y³⁺ on a Zr⁴⁺ site is one charge short (\(\mathrm{Y}_{\mathrm{Zr}}'\)), so every two Y make one oxygen vacancy (\(V_{\mathrm{O}}^{\bullet\bullet}\)). O²⁻ ions hop into neighboring vacancies, so the vacancy count sets the conductivity.</p>
+<table>
+<thead><tr><th>Type</th><th>Carrier</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Insulator</td><td>Almost none (wide gap)</td><td>Al₂O₃, SiO₂, porcelain</td></tr>
+<tr><td>Ionic conductor</td><td>Ions or vacancies</td><td>YSZ, β-alumina</td></tr>
+<tr><td>Semiconductor</td><td>Electrons or holes</td><td>SiC, Cu₂O, doped ZnO</td></tr>
+<tr><td>Metallic</td><td>Free electrons</td><td>ReO₃, TiN, TiC</td></tr>
+<tr><td>Superconductor</td><td>Electron pairs below \(T_c\)</td><td>YBa₂Cu₃O₇</td></tr>
+</tbody>
+</table>
 <p><strong>Thermal conduction:</strong> metals carry heat with electrons (Wiedemann-Franz), ceramics with phonons.</p>
 $$\kappa_e=L_0\,\sigma\,T\qquad \kappa_{ph}=\tfrac13\,C_v\,v\,\ell$$
-<p>Worked check: alumina has \(\sigma\) around \(10^{-12}\) S/m, so Wiedemann-Franz gives \(\kappa_e\) near \(10^{-11}\) W/(m·K), yet measured \(\kappa\) is about 30 W/(m·K). Phonons carry nearly all of it. Light atoms, strong bonds and simple, pure crystals give long phonon paths (diamond, SiC, AlN, BeO); pores, grain boundaries and impurities scatter phonons.</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\kappa_e\): heat carried by electrons (W/(m·K)); \(\kappa_{ph}\): heat carried by phonons (lattice vibrations)</li>
+<li>\(L_0 = 2.44\times10^{-8}\) W·Ω/K²: Lorenz number; \(\sigma\): electrical conductivity (S/m); \(T\): temperature (K)</li>
+<li>\(C_v\): heat capacity per volume (J/(m³·K)); \(v\): speed of sound (m/s); \(\ell\): phonon mean free path (m)</li>
+</ul>
+<p><b>Use it when:</b> Wiedemann-Franz to check whether electrons can explain the heat flow (they can in metals). The phonon equation explains why a material conducts heat well or badly.</p>
+<p><b>Watch out:</b> Wiedemann-Franz only applies when electrons carry the heat, so it fails badly for insulating ceramics.</p>
+<p><b>Quick example:</b> Copper, \(\sigma = 5.96\times10^7\) S/m at 300 K: \(\kappa_e = 2.44\times10^{-8}\times5.96\times10^7\times300 = 436\) W/(m·K), close to the measured 400. Phonons in alumina: \(\tfrac13(3\times10^6)(10^4)(3\times10^{-9}) = 30\) W/(m·K), which matches.</p>
+</div>
+<p>Worked check: alumina has \(\sigma\) around \(10^{-12}\) S/m, so Wiedemann-Franz gives \(\kappa_e = 2.44\times10^{-8}\times10^{-12}\times300 \approx 7\times10^{-18}\) W/(m·K), yet measured \(\kappa\) is about 30 W/(m·K). Phonons carry nearly all of it. Light atoms, strong bonds and simple, pure crystals give long phonon paths (diamond, SiC, AlN, BeO); pores, grain boundaries and impurities scatter phonons.</p>
+<table>
+<thead><tr><th></th><th>Metals</th><th>Ceramics</th></tr></thead>
+<tbody>
+<tr><td>Heat carriers</td><td>Free electrons</td><td>Phonons</td></tr>
+<tr><td>Typical \(\kappa\)</td><td>20 to 400 W/(m·K)</td><td>1 to 300 W/(m·K) (glass about 1, AlN and SiC 100+)</td></tr>
+<tr><td>Lowered by</td><td>Alloying</td><td>Pores, grain boundaries, impurities, heavy or mixed atoms</td></tr>
+</tbody>
+</table>
 <p><strong>Thermal shock resistance</strong></p>
 $$\Delta T_c\approx\frac{\sigma_f(1-\nu)}{E\,\alpha}$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\Delta T_c\): the largest sudden temperature drop the part survives (K or °C, same size step)</li>
+<li>\(\sigma_f\): fracture strength (Pa); \(E\): Young’s modulus (Pa); \(\nu\): Poisson’s ratio</li>
+<li>\(\alpha\): coefficient of thermal expansion (1/K)</li>
+</ul>
+<p><b>Use it when:</b> a part is quenched or heated quickly and you need to rank materials or find the safe temperature jump.</p>
+<p><b>Watch out:</b> keep \(\sigma_f\) and \(E\) in the same units, and \(\alpha\) in 1/K (\(9\times10^{-6}\), not 9). Cooling is worse than heating because the surface goes into tension.</p>
+<p><b>Quick example:</b> Soda-lime glass: \(70\times10^6\times0.78/(70\times10^9\times9\times10^{-6}) \approx 87\) K. Fused silica: \(50\times10^6\times0.83/(72\times10^9\times0.4\times10^{-6}) \approx 1400\) K. That is why silica survives quenching and window glass cracks.</p>
+<p class="bgnote"><span class="bg">General background</span> When heat flows in slowly, multiply by the thermal conductivity \(\kappa\): high-\(\kappa\) ceramics like AlN and SiC spread the heat and resist shock better.</p>
+</div>
 <p>High strength, low stiffness and low expansion win: fused silica and Si₃N₄ survive quenching, while soda-lime glass does not. Fast cooling puts the surface in tension, which is the dangerous case.</p>
 <p><strong>Bioceramics</strong></p>
 <table>
@@ -144,19 +333,35 @@ $$\Delta T_c\approx\frac{\sigma_f(1-\nu)}{E\,\alpha}$$
 </tbody>
 </table>
 <p>Ca/P ratio: hydroxyapatite 1.67, tricalcium phosphate 1.50. Lower Ca/P dissolves faster.</p>
+<p><strong>Limits:</strong> all bioceramics are brittle, so they carry compression well but not bending or impact. Hydroxyapatite is weak (\(K_{Ic}\) about 1 MPa√m), so it is used as a coating on metal stems or as a filler, not as a load-bearing part. <span class="bg">General background</span> Zirconia can slowly turn monoclinic in body fluids (low-temperature aging), which roughens and weakens it.</p>
 
 <h2 id="s3">3. Structures, silicates, glasses and defects</h2>
 <p>Ceramic structures follow from two rules of thumb: cations want as many anion neighbors as fit (radius ratio), and every structure must stay charge neutral locally (bond strength).</p>
 <p><strong>Pauling's rules</strong></p>
 <ol>
-<li><strong>Radius ratio</strong> sets the cation CN (limits in the Last hour summary). Checks: NaCl 0.102/0.181 = 0.56, CN 6. CsCl 0.170/0.181 = 0.94, CN 8. SiO₂ 0.040/0.140 = 0.29, CN 4. Al₂O₃ 0.053/0.140 = 0.38 predicts CN 4, but Al is CN 6 (the classic exception, partly covalent).</li>
-<li><strong>Electrostatic valence:</strong> \(S = Z/CN\) per bond; bonds reaching each anion sum to its charge. Silica: \(S = 4/4 = 1\), two Si per O gives 2. MgO: \(S = 2/6\), six Mg per O gives 2. BaTiO₃: each O sees 2 Ti (2/3 each) and 4 Ba (1/6 each) = 2.</li>
-<li><strong>Sharing:</strong> corners are most stable, then edges, then faces, because shared edges and faces bring cations closer. SiO₄ tetrahedra share only corners.</li>
+<li><strong>Radius ratio</strong> sets the cation CN (limits in the Last hour summary). Checks: NaCl 0.102/0.181 = 0.56, CN 6. CsCl 0.170/0.181 = 0.94, CN 8. SiO₂ 0.040/0.140 = 0.29, CN 4. Al₂O₃ 0.053/0.140 = 0.38 predicts CN 4, but Al is CN 6 (the classic exception, partly covalent).
+<div class="fx">
+<p class="fx-h">Where the radius ratio limits come from</p>
+<p>The lower limit is the ratio at which the cation just touches all its anion neighbors, and the anions also touch each other. Below it the cation rattles in its hole, so the structure drops to a lower CN.</p>
+<ul>
+<li>CN 3 (triangle): \(r_C/r_A = 2/\sqrt3-1 = 0.155\)</li>
+<li>CN 4 (tetrahedron): \(\sqrt{3/2}-1 = 0.225\)</li>
+<li>CN 6 (octahedron): anions touch along the square edge \(2r_A\), cation and anions along the diagonal, so \(2(r_C+r_A)=2\sqrt2\,r_A\) and \(r_C/r_A = \sqrt2-1 = 0.414\)</li>
+<li>CN 8 (cube): along the body diagonal \(2(r_C+r_A)=\sqrt3\,(2r_A)\), so \(\sqrt3-1 = 0.732\)</li>
+</ul>
+<p><b>Watch out:</b> use cation radius over anion radius (always 1 or less for oxides), both for the right charge and CN. Covalent bonding breaks the rule (Al₂O₃, ZnS).</p>
+</div></li>
+<li><strong>Electrostatic valence:</strong> \(S = Z/CN\) per bond; bonds reaching each anion sum to its charge. Silica: \(S = 4/4 = 1\), two Si per O gives 2. MgO: \(S = 2/6\), six Mg per O gives 2. BaTiO₃: each O sees 2 Ti (2/3 each) and 4 Ba (1/6 each) = 2.
+<p class="note">\(S\) is the bond strength each cation sends to one neighbor (charge units), \(Z\) the cation charge and \(CN\) its coordination number. Use it to check that a proposed structure is locally neutral, or to find how many cations must touch each anion. Kaolinite check: an O shared by 1 Si (\(4/4 = 1\)) and 2 Al (\(3/6 = 0.5\) each) receives 2, so it balances; an OH group gets only 2 Al = 1, matching its −1 charge.</p></li>
+<li><strong>Sharing:</strong> corners are most stable, then edges, then faces, because shared edges and faces bring cations closer. SiO₄ tetrahedra share only corners.
+<p class="note">Center-to-center cation spacing, relative to corner sharing: tetrahedra sharing an edge 0.58, a face 0.33; octahedra sharing an edge 0.71, a face 0.58. Closer cations repel more, so edges and faces are less stable, worst for high-charge, low-CN cations like Si⁴⁺.</p></li>
 <li>High-charge, low-CN cations avoid sharing anything with each other.</li>
 <li>Parsimony: few kinds of sites in one structure.</li>
 </ol>
 <p>For a compound \(A_mX_n\), \(m\cdot CN_A = n\cdot CN_X\). Example: Al₂O₃, \(2\times6 = 3\times CN_O\), so O is CN 4.</p>
+<p class="note">\(m\), \(n\) are the subscripts in the formula and \(CN_A\), \(CN_X\) the coordination numbers of cation and anion. Counting bonds from either side must give the same total. Check: CaF₂ with Ca CN 8 gives \(1\times8 = 2\times CN_F\), so F is CN 4 (fluorite).</p>
 <p><strong>Silicates</strong> (more shared corners means lower O:Si):</p>
+<p class="note">Quick check: each oxygen shared between two tetrahedra counts half to each Si, so O:Si \(= 4 - (\text{shared corners per tetrahedron})/2\). 0 shared gives 4, 1 gives 3.5, 2 gives 3, 3 gives 2.5, 4 gives 2. The unit charge is then \(2\times\text{O} - 4\times\text{Si}\), for example Si₂O₅: \(10-8 = -2\).</p>
 <table>
 <thead><tr><th>Type</th><th>Unit</th><th>O:Si</th><th>Example</th></tr></thead>
 <tbody>
@@ -169,7 +374,8 @@ $$\Delta T_c\approx\frac{\sigma_f(1-\nu)}{E\,\alpha}$$
 </tbody>
 </table>
 <p>Silica polymorphs: quartz to tridymite at 870 °C, to cristobalite at 1470 °C, melts at 1710 °C; the α to β quartz change at 573 °C is displacive (fast, small volume jump that cracks fired bodies).</p>
-$$\mathrm{Al_2(Si_2O_5)(OH)_4}\xrightarrow{\ \sim 550\,^{\circ}\mathrm{C}\ }\mathrm{Al_2O_3\cdot 2SiO_2}+2\mathrm{H_2O}$$
+$$\mathrm{Al_2(Si_2O_5)(OH)_4}\xrightarrow{\ \sim 550\ \mathrm{^\circ C}\ }\mathrm{Al_2O_3\cdot 2SiO_2}+2\mathrm{H_2O}$$
+<p class="note">Kaolinite loses its OH groups as water near 550 °C (dehydroxylation) and becomes metakaolin; that water loss is why clay shrinks and must be dried and fired slowly. <span class="bg">General background</span> Above about 1000 °C metakaolin turns into mullite (3Al₂O₃·2SiO₂) and silica, which gives fired porcelain its strength.</p>
 <p><strong>Glasses</strong></p>
 <ul>
 <li><strong>Formers</strong> (build the network): SiO₂, B₂O₃, P₂O₅, GeO₂.</li>
@@ -177,8 +383,28 @@ $$\mathrm{Al_2(Si_2O_5)(OH)_4}\xrightarrow{\ \sim 550\,^{\circ}\mathrm{C}\ }\mat
 <li><strong>Intermediates</strong> (can join or modify): Al₂O₃, TiO₂, PbO, ZnO.</li>
 </ul>
 $$\mathrm{Na_2O}+\equiv\mathrm{Si{-}O{-}Si}\equiv\ \rightarrow\ 2\,(\equiv\mathrm{Si{-}O^{-}}\ \mathrm{Na^{+}})$$
+<p class="note">Each Na₂O turns one bridging oxygen into two non-bridging oxygens (Si-O⁻ Na⁺), cutting the network. Fewer bridges mean lower viscosity, lower \(T_g\), higher expansion and poorer chemical durability.</p>
+<table>
+<thead><tr><th>Glass</th><th>Rough composition</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Fused silica</td><td>~100% SiO₂</td><td>Lowest expansion, highest temperature, hard to form</td></tr>
+<tr><td>Soda-lime</td><td>~72% SiO₂, 14% Na₂O, 10% CaO</td><td>Cheap and formable; CaO restores durability</td></tr>
+<tr><td>Borosilicate</td><td>~80% SiO₂, 13% B₂O₃, 4% Na₂O</td><td>Low expansion, lab and ovenware</td></tr>
+<tr><td>Lead glass</td><td>SiO₂ with PbO</td><td>High refractive index, easy to work</td></tr>
+</tbody>
+</table>
 <p>Expansion coefficients (\(10^{-6}\)/K): fused silica 0.4, borosilicate 3.3, soda-lime 9.0.</p>
 <p><strong>Carbon:</strong> diamond (sp³, hardest, top thermal conductor), graphite (sp² sheets, lubricant, conducts in-plane), plus fullerenes, nanotubes and graphene.</p>
+<table>
+<thead><tr><th>Form</th><th>Bonding</th><th>Key property</th></tr></thead>
+<tbody>
+<tr><td>Diamond</td><td>sp³, 3D network</td><td>Hardest, highest \(\kappa\), insulator</td></tr>
+<tr><td>Graphite</td><td>sp² sheets, weak between sheets</td><td>Soft, lubricant, conducts in-plane</td></tr>
+<tr><td>Graphene</td><td>One sp² sheet</td><td>Very strong and conductive</td></tr>
+<tr><td>Nanotubes</td><td>Rolled sp² sheet</td><td>Strong fibers, metallic or semiconducting</td></tr>
+<tr><td>Fullerenes</td><td>sp² cages (C₆₀)</td><td>Molecular solid</td></tr>
+</tbody>
+</table>
 <p><strong>Binary and ternary structures</strong></p>
 <table>
 <thead><tr><th>Structure</th><th>Example</th><th>CN cation:anion</th><th>Anion array and site filling</th></tr></thead>
@@ -194,22 +420,81 @@ $$\mathrm{Na_2O}+\equiv\mathrm{Si{-}O{-}Si}\equiv\ \rightarrow\ 2\,(\equiv\mathr
 </tbody>
 </table>
 <p>GaAs: \(E_g = 1.42\) eV, so \(\lambda = 1240/1.42 = 873\) nm (infrared LED). BaTiO₃ is ferroelectric below its Curie point near 120 °C.</p>
+<p><strong>Cell edge from radii</strong> (needed for density): find the direction where cation and anion touch.</p>
+<table>
+<thead><tr><th>Structure</th><th>\(n'\)</th><th>Ions touch along</th><th>Cell edge \(a\)</th></tr></thead>
+<tbody>
+<tr><td>Rock salt</td><td>4</td><td>Cube edge</td><td>\(a = 2(r_C+r_A)\)</td></tr>
+<tr><td>CsCl</td><td>1</td><td>Body diagonal</td><td>\(a = 2(r_C+r_A)/\sqrt3\)</td></tr>
+<tr><td>Fluorite</td><td>4</td><td>Quarter of body diagonal</td><td>\(a = 4(r_C+r_A)/\sqrt3\)</td></tr>
+<tr><td>Zinc blende</td><td>4</td><td>Quarter of body diagonal</td><td>\(a = 4(r_C+r_A)/\sqrt3\)</td></tr>
+<tr><td>Perovskite</td><td>1</td><td>B-O along the edge</td><td>\(a = 2(r_B+r_O)\)</td></tr>
+</tbody>
+</table>
+<p class="note">\(\lambda = hc/E_g\): \(\lambda\) is the wavelength emitted or absorbed (nm), \(E_g\) the band gap (eV), \(hc = 1240\) eV·nm. A gap above about 3.1 eV means visible light passes (clear, insulating); below about 1.8 eV all visible light is absorbed.</p>
 <p><strong>Theoretical density</strong></p>
 $$\rho=\frac{n'\left(\sum A_C+\sum A_A\right)}{V_C\,N_A}$$
 <p>Worked: NaCl has \(n' = 4\) and \(a = 2(r_{Na}+r_{Cl}) = 2(0.102+0.181) = 0.566\) nm, so \(V_C = 1.81\times10^{-22}\) cm³ and \(\rho = 4(22.99+35.45)/(1.81\times10^{-22}\times6.022\times10^{23}) = 2.14\) g/cm³.</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\rho\): theoretical density (g/cm³)</li>
+<li>\(n'\): formula units per unit cell (not atoms)</li>
+<li>\(\sum A_C\), \(\sum A_A\): atomic masses of all cations and anions in one formula unit (g/mol)</li>
+<li>\(V_C\): unit cell volume (cm³), \(a^3\) for cubic cells; \(N_A = 6.022\times10^{23}\) /mol</li>
+</ul>
+<p><b>Use it when:</b> a question gives the structure and ionic radii (or the lattice constant) and asks for density, or compares it with a measured density to find porosity.</p>
+<p><b>Watch out:</b> convert nm³ to cm³ by multiplying by \(10^{-21}\). Real parts are lighter because of porosity: porosity \(= 1-\rho_{measured}/\rho_{theory}\).</p>
+<p><b>Quick example:</b> See the NaCl numbers just above: 2.14 g/cm³, against a measured 2.165.</p>
+</div>
 <p><strong>Point defects and Kröger-Vink</strong></p>
 <p>Notation: main symbol = what sits there (V for vacancy), subscript = normal site, superscript = charge relative to that site (\(\bullet\) positive, \('\) negative, \(x\) neutral). Every equation balances sites, mass and charge.</p>
+<table>
+<thead><tr><th>Defect</th><th>What it is</th><th>Where it is common</th></tr></thead>
+<tbody>
+<tr><td>Schottky</td><td>Matched cation and anion vacancies</td><td>Similar-size ions (NaCl, MgO)</td></tr>
+<tr><td>Frenkel</td><td>Ion moves into an interstitial site, leaving a vacancy</td><td>Small cation, open structure (AgCl, AgBr)</td></tr>
+<tr><td>Substitutional</td><td>Foreign ion on a regular site</td><td>Dopants of similar size</td></tr>
+<tr><td>Interstitial</td><td>Ion squeezed between sites</td><td>Small ions</td></tr>
+<tr><td>Electronic</td><td>Free electron \(e'\) or hole \(h^\bullet\)</td><td>Nonstoichiometric oxides (Cu₂O, ZnO)</td></tr>
+</tbody>
+</table>
+<p class="note">How to write a dopant equation: put the dopant formula on the left and the host above the arrow, place each dopant ion on the host site of the same type (cation on cation site), then add vacancies or interstitials until sites and charge balance.</p>
 $$\text{Schottky: }\ \varnothing\rightarrow V_{\mathrm{Na}}'+V_{\mathrm{Cl}}^{\bullet}\qquad \text{Frenkel: }\ \mathrm{Ag_{Ag}^{x}}\rightarrow \mathrm{Ag}_i^{\bullet}+V_{\mathrm{Ag}}'$$
 $$\mathrm{CaCl_2}\xrightarrow{\mathrm{NaCl}}\mathrm{Ca}_{\mathrm{Na}}^{\bullet}+V_{\mathrm{Na}}'+2\mathrm{Cl}_{\mathrm{Cl}}^{x}$$
+<p class="note">Read: one Ca²⁺ sits on an Na⁺ site (one positive too many, \(\bullet\)), so one Na vacancy (\(V_{\mathrm{Na}}'\)) appears to balance it. The same logic: Na₂O in NaCl gives nothing new (same cation); MgO in Al₂O₃ makes an oxygen vacancy per two Mg; Al₂O₃ in MgO makes an Mg vacancy per two Al.</p>
 $$2\mathrm{MgO}\xrightarrow{\mathrm{Al_2O_3}}2\mathrm{Mg}_{\mathrm{Al}}'+V_{\mathrm{O}}^{\bullet\bullet}+2\mathrm{O}_{\mathrm{O}}^{x}\qquad \mathrm{Al_2O_3}\xrightarrow{\mathrm{MgO}}2\mathrm{Al}_{\mathrm{Mg}}^{\bullet}+V_{\mathrm{Mg}}''+3\mathrm{O}_{\mathrm{O}}^{x}$$
 $$\tfrac12\mathrm{O_2}\xrightarrow{\mathrm{Cu_2O}}\mathrm{O}_{\mathrm{O}}^{x}+2V_{\mathrm{Cu}}'+2h^{\bullet}\quad(\text{p-type})$$
 <p><strong>Defect concentration:</strong> \(n = N\exp(-Q/kT)\) for one defect type, \(n = N\exp(-Q/2kT)\) for a Schottky or Frenkel pair.</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(n\): number of defects per volume (cm⁻³)</li>
+<li>\(N\): number of lattice sites (or formula units) per volume, \(N = N_A\rho/(A_C+A_A)\) (cm⁻³)</li>
+<li>\(Q\): energy to form the defect, or the whole pair for Schottky and Frenkel (eV)</li>
+<li>\(k = 8.617\times10^{-5}\) eV/K; \(T\): temperature (K)</li>
+</ul>
+<p><b>Use it when:</b> a question asks how many intrinsic defects exist at a temperature, or the fraction \(n/N\).</p>
+<p><b>Watch out:</b> the 2 appears because a Schottky or Frenkel energy forms two defects at once, so each kind gets half. If \(Q\) is in J/mol use \(R\) instead of \(k\). Dopants usually swamp intrinsic defects (extrinsic regime).</p>
+<p><b>Quick example:</b> Extrinsic versus intrinsic: 100 ppm CaCl₂ in NaCl gives \(10^{-4}\times2.23\times10^{22} = 2.2\times10^{18}\) Na vacancies per cm³, about 300 times the \(8.1\times10^{15}\) intrinsic ones at 900 K below, so the dopant controls diffusion and conductivity.</p>
+</div>
 <p>Worked: NaCl Schottky, \(Q = 2.3\) eV, \(T = 900\) K. \(N = N_A\rho/(A_{Na}+A_{Cl}) = 6.022\times10^{23}\times2.165/58.44 = 2.23\times10^{22}\) cm⁻³. Then \(2kT = 0.155\) eV, \(Q/2kT = 14.8\), so \(n = 2.23\times10^{22}\times3.6\times10^{-7} = 8.1\times10^{15}\) cm⁻³.</p>
 
 <h2 id="s4">4. Advanced ceramics</h2>
 <p>Advanced (technical) ceramics are high-purity, controlled-microstructure materials chosen for one standout property: strength at temperature, wear, electrical function, ion transport or biocompatibility.</p>
 <p><strong>Main challenges:</strong> brittleness and low \(K_{Ic}\), wide strength scatter (Weibull), cost of pure powders and sintering, and difficulty machining after firing.</p>
+<table>
+<thead><tr><th>Class</th><th>Examples</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Structural</td><td>Al₂O₃, ZrO₂, SiC, Si₃N₄, B₄C</td><td>Wear parts, cutting tools, armor, bearings, engines</td></tr>
+<tr><td>Electronic and magnetic</td><td>BaTiO₃, PZT, ferrites, ZnO</td><td>Capacitors, sensors, actuators, cores</td></tr>
+<tr><td>Energy</td><td>YSZ, β-alumina, LiCoO₂, LFP</td><td>Fuel cells, sensors, batteries</td></tr>
+<tr><td>Bio</td><td>Alumina, zirconia, hydroxyapatite, Bioglass</td><td>Implants, bone repair</td></tr>
+<tr><td>Thermal</td><td>AlN, BeO, refractories, coatings</td><td>Substrates, furnace linings, turbine coatings</td></tr>
+</tbody>
+</table>
 <p><strong>Transformation toughening (zirconia):</strong> Y₂O₃ keeps ZrO₂ tetragonal at room temperature. Stress at a crack tip triggers tetragonal to monoclinic, with about 4% volume expansion, which squeezes the crack shut. Y-TZP reaches \(K_{Ic}\) near 8 to 10 MPa√m.</p>
+<p><strong>Other toughening routes:</strong> fibers or whiskers that bridge the crack and pull out (SiC in Al₂O₃, ceramic matrix composites), elongated grains that deflect the crack (self-reinforced Si₃N₄), and microcracking around particles that absorbs energy. All raise \(K_{Ic}\) by making the crack do more work, since ceramics cannot blunt it by plastic flow.</p>
 <p><strong>Typical properties</strong> (approximate room-temperature values, check a datasheet for exact numbers):</p>
 <table>
 <thead><tr><th>Material</th><th>E (GPa)</th><th>Flexural strength (MPa)</th><th>\(K_{Ic}\) (MPa√m)</th><th>Known for</th></tr></thead>
@@ -256,23 +541,121 @@ $$\tfrac12\mathrm{O_2}\xrightarrow{\mathrm{Cu_2O}}\mathrm{O}_{\mathrm{O}}^{x}+2V
 <p><strong>Bend tests</strong> (rectangular bar, width \(b\), height \(d\), span \(L\), load \(F\)):</p>
 $$\sigma_{3pt}=\frac{3FL}{2bd^2}\qquad \sigma_{4pt}=\frac{3Fa}{bd^2}\qquad \sigma_{\text{quarter}}=\frac{3FL}{4bd^2}\qquad \sigma_{\text{third}}=\frac{FL}{bd^2}$$
 <p>Round bar in 3-point bending: \(\sigma = FL/(\pi R^3)\).</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(F\): load at fracture (N)</li>
+<li>\(L\): span between the outer supports (mm); \(a\): distance from a support to the nearest load point in 4-point (mm)</li>
+<li>\(b\): width (mm); \(d\): height, the side parallel to the load (mm); \(R\): radius of a round bar (mm)</li>
+<li>Result in N/mm², which is MPa</li>
+</ul>
+<p><b>Use it when:</b> any flexural (modulus of rupture) test, the standard strength test for ceramics because they are hard to grip in tension.</p>
+<p><b>Watch out:</b> all four come from \(\sigma = Mc/I\) with \(c = d/2\) and \(I = bd^3/12\), so \(\sigma = 6M/(bd^2)\). Three-point has \(M_{max} = FL/4\); four-point has \(M_{max} = Fa/2\) over the whole middle section (quarter point \(a = L/4\), third point \(a = L/3\)). Using the full span \(L\) in place of \(a\) is the classic mistake.</p>
+<p><b>Quick example:</b> For the 4-point example below, using \(L\) by mistake gives \(3(200)(40)/(4\times9) = 667\) MPa, four times the right 167 MPa.</p>
+</div>
 <p>Worked: \(b = 4\) mm, \(d = 3\) mm, \(L = 40\) mm, \(F = 200\) N. Three-point gives \(3(200)(40)/(2\times4\times9) = 333\) MPa. Quarter-point four-point gives \(24000/144 = 167\) MPa for the same load. Four-point puts a larger volume at peak stress, so it reads lower strength (more flaws sampled).</p>
 <p><strong>Fracture toughness</strong></p>
 $$K_{Ic}=Y\sigma_f\sqrt{\pi a}\qquad a_c=\frac{1}{\pi}\left(\frac{K_{Ic}}{Y\sigma}\right)^2$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(K_{Ic}\): plane-strain fracture toughness (MPa√m)</li>
+<li>\(Y\): geometry factor (no units; about 1, 1.12 for an edge crack)</li>
+<li>\(\sigma_f\) or \(\sigma\): applied stress at fracture (MPa)</li>
+<li>\(a\): crack length (m): the depth of a surface crack, or half the length of an internal one; \(a_c\) the critical size</li>
+</ul>
+<p><b>Use it when:</b> you have two of toughness, stress and flaw size and need the third: the largest flaw allowed, or the stress a known flaw survives.</p>
+<p><b>Watch out:</b> put \(a\) in meters, then convert back (1 m = \(10^6\) µm). Double the toughness allows four times the flaw size.</p>
+<p><b>Quick example:</b> Silicon nitride, \(K_{Ic} = 6\) MPa√m, with a 50 µm surface flaw and \(Y = 1.12\): \(\sigma_f = 6/(1.12\sqrt{\pi\times50\times10^{-6}}) = 427\) MPa.</p>
+</div>
 <p>Worked: alumina with \(K_{Ic} = 4\) MPa√m at \(\sigma = 340\) MPa and \(Y = 1\) gives \(a_c = (4/340)^2/\pi = 44\) µm. Flaws larger than that fail. Use \(a\) for a surface crack and half-length for an internal one.</p>
+<p><strong>Griffith</strong> (the energy version for a perfectly brittle solid):</p>
+$$\sigma_f=\sqrt{\frac{2E\gamma_s}{\pi a}}$$
+<p class="note">\(E\) Young's modulus (Pa), \(\gamma_s\) surface energy (J/m²), \(a\) crack length (m). A crack grows when the elastic energy it releases pays for the new surfaces. Example: glass with \(E = 70\) GPa, \(\gamma_s = 1\) J/m², \(a = 1\) µm: \(\sigma_f = \sqrt{2\times70\times10^9\times1/(\pi\times10^{-6})} \approx 210\) MPa. Comparing with \(K_{Ic}\) gives \(K_{Ic} = \sqrt{2E\gamma_s}\).</p>
 <p><strong>Tension vs compression:</strong> compressive strength is roughly 10 times tensile, because compression closes cracks while tension opens the worst one.</p>
+<table>
+<thead><tr><th></th><th>Tension</th><th>Compression</th></tr></thead>
+<tbody>
+<tr><td>Crack response</td><td>Worst flaw opens and runs</td><td>Cracks close; many small cracks must link up</td></tr>
+<tr><td>Strength</td><td>Low, scattered</td><td>About 10 times higher</td></tr>
+<tr><td>Design use</td><td>Avoid or keep stresses low</td><td>Preferred (arches, prestressed parts, tempered glass surfaces)</td></tr>
+</tbody>
+</table>
 <p><strong>Porosity and grain size</strong></p>
 $$\sigma_{fs}=\sigma_0\,e^{-nP}\qquad E=E_0\left(1-1.9P+0.9P^2\right)\qquad \sigma\propto d^{-1/2}$$
 <p>Pores reduce the load-bearing area and act as flaws; finer grains mean smaller flaws.</p>
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma_{fs}\), \(\sigma_0\): strength with porosity and with none (MPa)</li>
+<li>\(P\): volume fraction of pores (0 to 1, not percent)</li>
+<li>\(n\): empirical constant, typically 4 to 7</li>
+<li>\(E\), \(E_0\): modulus with and without pores (GPa); \(d\): grain size</li>
+</ul>
+<p><b>Use it when:</b> a question gives porosity and asks for strength or stiffness, or asks how grain size changes strength.</p>
+<p><b>Watch out:</b> enter 5% as 0.05. The \(E\) formula is good up to about \(P = 0.5\). The \(d^{-1/2}\) rule works because the biggest flaw is often about one grain size.</p>
+<p><b>Quick example:</b> Al₂O₃, \(\sigma_0 = 400\) MPa, \(n = 5\), \(P = 0.05\): \(\sigma = 400e^{-0.25} = 312\) MPa. \(E = 370(1-0.095+0.002) = 336\) GPa. Cutting grain size by 4 doubles strength (\(4^{1/2} = 2\)).</p>
+</div>
 <p><strong>Weibull statistics</strong> (see the <a href="../sheets/06-mechanical-properties-weibull.jpg">Weibull sheet</a>)</p>
 $$P_f=1-\exp\!\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right]$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(P_f\): probability that a part fails at stress \(\sigma\) (0 to 1); \(P_s = 1-P_f\) the survival probability</li>
+<li>\(\sigma_0\): characteristic strength, where 63.2% of reference-size samples fail (MPa); not the mean</li>
+<li>\(m\): Weibull modulus (no units); higher \(m\) means less scatter</li>
+<li>\(V\), \(V_0\): stressed volume of the part and of the test samples</li>
+</ul>
+<p><b>Use it when:</b> designing a brittle part for a failure probability, or scaling test-bar strength to a bigger or smaller part.</p>
+<p><b>Watch out:</b> at \(\sigma = \sigma_0\) and \(V = V_0\), \(P_f = 1-e^{-1} = 0.632\). For very small \(P_f\), \(-\ln(1-P_f) \approx P_f\).</p>
+<p><b>Quick example:</b> \(\sigma_0 = 300\) MPa, \(m = 10\), load 200 MPa: \(P_f = 1-\exp[-(2/3)^{10}] = 1-e^{-0.0173} = 1.7\%\).</p>
+</div>
 $$\ln\ln\!\left(\frac{1}{1-P_f}\right)=m\ln\sigma-m\ln\sigma_0\qquad P_{f,i}\approx\frac{i-0.5}{N}$$
 <p>Plot \(\ln\ln(1/(1-P_f))\) against \(\ln\sigma\): the slope is \(m\), and \(\sigma_0\) is where the line crosses zero (\(P_f = 63.2\%\)). Typical \(m\): ceramics 5 to 20, metals near 100.</p>
+<p><strong>Procedure for a data set:</strong> (1) sort the \(N\) strengths from lowest to highest and number them \(i = 1\) to \(N\); (2) \(P_{f,i} = (i-0.5)/N\); (3) compute \(y = \ln\ln[1/(1-P_f)]\) and \(x = \ln\sigma\); (4) fit a straight line, slope \(= m\); (5) \(\sigma_0 = \exp(-\text{intercept}/m)\).</p>
+<table>
+<thead><tr><th>\(m\)</th><th>Material</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>About 5</td><td>Chalk, brick, poor ceramics</td><td>Very scattered, design far below \(\sigma_0\)</td></tr>
+<tr><td>10 to 20</td><td>Engineering ceramics</td><td>Moderate scatter</td></tr>
+<tr><td>About 100</td><td>Metals</td><td>Nearly a single strength</td></tr>
+</tbody>
+</table>
 $$\sigma_{design}=\sigma_0\left[-\ln(1-P_f)\right]^{1/m}\qquad \frac{\sigma_2}{\sigma_1}=\left(\frac{V_1}{V_2}\right)^{1/m}$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\sigma_{design}\): the stress allowed for a target failure probability \(P_f\) (MPa)</li>
+<li>\(\sigma_1\), \(V_1\): strength and volume of the test bars; \(\sigma_2\), \(V_2\): of the real part</li>
+</ul>
+<p><b>Use it when:</b> you have \(\sigma_0\) and \(m\) and need a safe working stress, or test bars and a real part are different sizes.</p>
+<p><b>Watch out:</b> the volume ratio is test over part (\(V_1/V_2\)), so a bigger part comes out weaker. Low \(m\) punishes both small \(P_f\) and large size.</p>
+<p><b>Quick example:</b> See the numbers just below: 75 MPa at \(m = 10\) against 261 MPa at \(m = 100\).</p>
+</div>
 <p>Worked: \(\sigma_0 = 300\) MPa, allowed \(P_f = 10^{-6}\). With \(m = 10\), \(\sigma = 300\times(10^{-6})^{0.1} = 75\) MPa. With \(m = 100\), \(\sigma = 261\) MPa. Size effect: a part 8 times larger with \(m = 10\) keeps \((1/8)^{0.1} = 0.81\) of the strength.</p>
 <p><strong>Brittle to ductile transition:</strong> ceramics gain some plasticity only at very high temperature (about 1700 °C for MgO, about 2000 °C for SiC), when more slip systems activate.</p>
+<table>
+<thead><tr><th>Temperature</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td>Room temperature</td><td>Brittle; dislocations barely move, flaws control strength</td></tr>
+<tr><td>Above about 0.5 \(T_m\)</td><td>Creep and some dislocation motion; strength set by time-dependent flow</td></tr>
+<tr><td>Very high (MgO about 1700 °C, SiC about 2000 °C)</td><td>Enough slip systems active for limited ductility</td></tr>
+</tbody>
+</table>
 <p><strong>Creep</strong> starts near 0.4 to 0.5 \(T_m\) in kelvin. Al₂O₃ melts at 2345 K, so creep matters above about 1170 K (about 900 °C). See the <a href="../sheets/07-anelastic-properties-and-creep.jpg">anelastic properties and creep sheet</a>.</p>
 $$\dot\varepsilon_{ss}=A\,\sigma^n\,d^{-p}\exp\!\left(-\frac{Q}{RT}\right)$$
+<div class="fx">
+<p class="fx-h">What it means</p>
+<ul>
+<li>\(\dot\varepsilon_{ss}\): steady-state (secondary) creep rate (s⁻¹)</li>
+<li>\(A\): material constant; \(\sigma\): applied stress (MPa)</li>
+<li>\(n\): stress exponent; \(d\): grain size (µm); \(p\): grain-size exponent</li>
+<li>\(Q\): creep activation energy (J/mol); \(R = 8.314\) J/(mol·K); \(T\) (K)</li>
+</ul>
+<p><b>Use it when:</b> comparing creep rates at different stress, grain size or temperature, or naming the mechanism from measured exponents.</p>
+<p><b>Watch out:</b> find the exponents from log plots: slope of \(\log\dot\varepsilon\) vs \(\log\sigma\) is \(n\); slope vs \(\log d\) is \(-p\); slope of \(\ln\dot\varepsilon\) vs \(1/T\) is \(-Q/R\). Use kelvin.</p>
+<p><b>Quick example:</b> Coble creep (\(p = 3\)): doubling the grain size cuts the creep rate by \(2^3 = 8\). Nabarro-Herring (\(n = 1\)): doubling stress doubles the rate; power-law with \(n = 5\) makes it 32 times.</p>
+</div>
 <table>
 <thead><tr><th>Mechanism</th><th>n</th><th>p</th><th>Notes</th></tr></thead>
 <tbody>
@@ -283,7 +666,9 @@ $$\dot\varepsilon_{ss}=A\,\sigma^n\,d^{-p}\exp\!\left(-\frac{Q}{RT}\right)$$
 </tbody>
 </table>
 <p>Stages: primary (rate falls), secondary (steady, used in design), tertiary (rate rises to rupture).</p>
+<p><strong>Trade-offs in design:</strong> large grains resist diffusion creep but lower room-temperature strength; sintering aids that leave a glassy grain-boundary phase help densify but speed creep through grain boundary sliding. High-temperature parts (Si₃N₄, SiC, Al₂O₃ furnace parts) use pure grain boundaries and coarser grains.</p>
 <p>Worked: the steady creep rate rises 30 times from 1200 K to 1300 K. \(Q = 8.314\times\ln 30/(1/1200-1/1300) = 28.3/(6.41\times10^{-5}) \approx 440\) kJ/mol. Large grains and no glassy phase resist creep.</p>
+<p class="note">The \(Q\) formula comes from writing the creep rate at two temperatures and dividing: \(\dot\varepsilon_2/\dot\varepsilon_1 = \exp[(Q/R)(1/T_1-1/T_2)]\), so \(Q = R\ln(\dot\varepsilon_2/\dot\varepsilon_1)/(1/T_1-1/T_2)\). The stress and grain size must be the same in both tests.</p>
 
 <h2 id="s6">6. Traps and short why answers</h2>
 <p>Most lost points on a ceramics final come from units and from explanations that skip the mechanism, so check these before you hand in.</p>
