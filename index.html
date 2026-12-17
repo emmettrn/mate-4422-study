@@ -6,6 +6,9 @@
 <title>MATE 4422 Study Materials</title>
 <meta name="claude:search" content="Home page of MATE 4422 ceramics final exam study materials: one search box that searches the study guide, every lecture slide and the study sheets at once, plus links to guide sections and a gallery of eight study sheet images that open full size.">
 <meta name="description" content="MATE 4422 Ceramic and Glass Materials Systems: study guide, searchable lecture notes and study sheets.">
+<meta property="og:title" content="MATE 4422 Study Materials">
+<meta property="og:description" content="Ceramics final study guide, searchable lecture notes, study sheets and reference websites, with one search box.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +19,7 @@
     <div class="searchbar">
       <input id="q" type="search" placeholder="Search everything: weibull, schottky, perovskite, creep…" autocomplete="off" aria-label="Search all materials">
     </div>
-    <p class="hint" id="hint">Searches the study guide, all lecture slides and the sheets. Press <kbd>/</kbd> to jump here.</p>
+    <p class="hint" id="hint">Searches the study guide, all lecture slides, the sheets and the reference websites. Press <kbd>/</kbd> to jump here.</p>
   </div>
 </header>
 
@@ -42,6 +45,7 @@
 
   <div id="results" hidden>
     <section id="r-guide"><h2>Study guide <span class="count"></span></h2><div class="list"></div></section>
+    <section id="r-refs"><h2>Reference websites <span class="count"></span></h2><div class="reflist"></div></section>
     <section id="r-items"><h2>Sheets and files <span class="count"></span></h2><div class="grid small"></div></section>
     <section id="r-slides"><h2>Lecture slides <span class="count"></span></h2><div class="list"></div><p class="more"></p></section>
     <p id="none" class="muted" hidden>Nothing matches. Try fewer or shorter words.</p>
@@ -58,6 +62,7 @@
 <footer class="wrap muted">Emmett Normand · Cal Poly Materials Engineering · <a href="https://github.com/emmettrn/mate-4422-study">Source on GitHub</a></footer>
 
 <script src="materials.js"></script>
+<script src="references.js"></script>
 <script>
 {
   const M = window.MATERIALS || [];
@@ -70,7 +75,7 @@
   const sheetsAll = M.filter(m => m.kind === "sheet");
   const card = m => '<a class="card ' + esc(m.kind) + '" href="' + esc(m.href) + '"><strong>' + esc(m.title) + '</strong><span>' + esc(m.desc) + '</span></a>';
   const thumb = (m, i) => '<a class="thumb" href="' + esc(m.href) + '" data-i="' + i + '"><img loading="lazy" src="' + esc(m.href) + '" alt="' + esc(m.title) + '"><span>' + esc(m.title) + '</span></a>';
-  $("docs").innerHTML = M.filter(m => m.kind === "guide" || m.kind === "notes").map(card).join("");
+  $("docs").innerHTML = M.filter(m => m.kind === "guide" || m.kind === "notes" || m.kind === "links").map(card).join("");
   $("sheets").innerHTML = sheetsAll.map(thumb).join("");
   const others = M.filter(m => m.kind === "file");
   $("files").innerHTML = others.map(card).join("");
@@ -165,10 +170,15 @@
 
     const g = guide.filter(s => hits(s.title + " " + s.text, terms)).sort((a, b) => (score(b.title, terms) * 5 + score(b.text, terms)) - (score(a.title, terms) * 5 + score(a.text, terms)));
     const it = M.filter(m => hits(m.title + " " + (m.desc || "") + " " + (m.tags || ""), terms));
+    const REF = (window.REFERENCES && window.REFERENCES.topics) || [];
+    const rf = REF.filter(t => hits(t.topic + " " + t.what + " " + t.links.map(l => l[0] + " " + l[1]).join(" "), terms));
     const sl = slides.filter(s => hits(s.title + " " + s.section + " " + s.text, terms));
 
     setSect("r-guide", g.length).querySelector(".list").innerHTML = g.map(s =>
       '<a class="hit" href="' + esc(guideBase + qs + "#" + s.id) + '"><strong>' + esc(s.title) + '</strong><span>' + snippet(s.text, terms) + '</span></a>').join("");
+    setSect("r-refs", rf.length).querySelector(".reflist").innerHTML = rf.map(t =>
+      '<div class="ref-row"><div class="ref-topic"><strong>' + esc(t.topic) + '</strong><span>' + esc(t.what) + '</span></div><div class="ref-links">' +
+      t.links.map(l => '<a class="chip" href="' + esc(l[2]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' <small>' + esc(l[1]) + '</small></a>').join("") + '</div></div>').join("");
     setSect("r-items", it.length).querySelector(".grid").innerHTML = it.map(m =>
       m.kind === "sheet" ? thumb(m, sheetsAll.indexOf(m)) : card(m)).join("");
     const SHOW = 25;
@@ -176,7 +186,7 @@
     sEl.querySelector(".list").innerHTML = sl.slice(0, SHOW).map(s =>
       '<a class="hit" href="' + esc(notesBase + qs) + '"><strong>' + esc(s.title) + '</strong><em>Slide ' + esc(s.page) + ' · ' + esc(s.section) + '</em><span>' + snippet(String(s.text).replace(/\s+/g, " "), terms, 180) + '</span></a>').join("");
     sEl.querySelector(".more").innerHTML = sl.length > SHOW ? '<a href="' + esc(notesBase + qs) + '">See all ' + sl.length + ' matching slides in the notes →</a>' : "";
-    $("none").hidden = !loaded || !!(g.length + it.length + sl.length);
+    $("none").hidden = !loaded || !!(g.length + rf.length + it.length + sl.length);
   }
 
   q.addEventListener("input", run);

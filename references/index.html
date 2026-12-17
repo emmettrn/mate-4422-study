@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reference Websites · MATE 4422</title>
+<meta name="description" content="Checked reference websites for MATE 4422 ceramics, grouped by study guide section: textbook, free lessons, property data, rotatable crystal structures and more.">
+<meta property="og:title" content="Reference Websites · MATE 4422">
+<meta property="og:description" content="Checked reference websites for MATE 4422 ceramics, grouped by study guide section.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="back"><a href="../">&larr; All materials and search</a></p>
+    <h1>Reference websites</h1>
+    <p class="sub">Trusted pages for every topic, grouped by study guide section. All links checked on 17 December 2026.</p>
+    <div class="searchbar">
+      <input id="f" type="search" placeholder="Filter: weibull, perovskite, thixotropy…" autocomplete="off" aria-label="Filter reference websites">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="start-sec">
+    <h2>Start here</h2>
+    <div id="start" class="cards"></div>
+  </section>
+  <div id="topics"></div>
+  <p id="none" class="muted" hidden>No reference matches. Try a shorter word, or <a id="all" href="../">search all materials</a>.</p>
+
+  <section id="tips">
+    <h2>Searching without AI</h2>
+    <ul class="tips">
+      <li><strong>Google:</strong> click <b>Web</b> under the search box for plain links without the AI Overview, or add <code>&amp;udm=14</code> to the end of the results address.</li>
+      <li><strong>Chat boxes:</strong> some reference sites now have a built-in AI assistant. Leave it closed if your exam rules say no AI.</li>
+      <li><strong>Symbols:</strong> check what each letter means before you copy a formula. For 4-point bending, L on the Wikipedia page is the full support span.</li>
+      <li><strong>Values:</strong> properties change with grade and porosity, so note the source next to any number you use.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap muted"><a href="../">All materials</a> · <a href="../guide/">Study guide</a> · <a href="https://github.com/emmettrn/mate-4422-study">Source on GitHub</a></footer>
+
+<script src="../references.js"></script>
+<script>
+{
+  const R = window.REFERENCES || { start: [], topics: [] };
+  const SECS = { s1: "1. Mechanical response triangle", s2: "2. Bonding and properties", s3: "3. Structures, silicates, glasses and defects", s4: "4. Advanced ceramics", s5: "5. Testing, fracture, Weibull and creep" };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fold = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ext = 'target="_blank" rel="noopener"';
+
+  $("start").innerHTML = R.start.map(s =>
+    '<a class="card ref" href="' + esc(s.href) + '" ' + ext + '><strong>' + esc(s.name) + '</strong><em>' + esc(s.site) + '</em><span>' + esc(s.what) + '</span></a>').join("");
+
+  const groups = Object.keys(SECS).map(sec => ({ sec, items: R.topics.filter(t => t.sec === sec) })).filter(g => g.items.length);
+  $("topics").innerHTML = groups.map(g =>
+    '<section class="refsec" data-sec="' + g.sec + '"><h2>' + esc(SECS[g.sec]) + ' <a class="toguide" href="../guide/#' + g.sec + '">open in guide &rarr;</a></h2><div class="reflist">' +
+    g.items.map(t =>
+      '<div class="ref-row" data-hay="' + esc(fold(t.topic + " " + t.what + " " + t.links.map(l => l[0] + " " + l[1]).join(" "))) + '">' +
+      '<div class="ref-topic"><strong>' + esc(t.topic) + '</strong><span>' + esc(t.what) + '</span></div>' +
+      '<div class="ref-links">' + t.links.map(l => '<a class="chip" href="' + esc(l[2]) + '" ' + ext + '>' + esc(l[0]) + ' <small>' + esc(l[1]) + '</small></a>').join("") + '</div></div>'
+    ).join("") + '</div></section>').join("");
+
+  const f = $("f");
+  const run = () => {
+    const raw = f.value.trim(), terms = fold(raw).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    document.querySelectorAll(".ref-row").forEach(r => { const on = terms.every(t => r.dataset.hay.includes(t)); r.hidden = !on; shown += on; });
+    document.querySelectorAll(".refsec").forEach(s => s.hidden = !s.querySelector(".ref-row:not([hidden])"));
+    document.querySelectorAll("#start .card").forEach(c => c.hidden = !terms.every(t => fold(c.textContent).includes(t)));
+    $("start-sec").hidden = !document.querySelector("#start .card:not([hidden])");
+    $("tips").hidden = !!terms.length;
+    $("none").hidden = !!shown || !terms.length;
+    $("all").href = "../" + (raw ? "?q=" + encodeURIComponent(raw) : "");
+    history.replaceState(null, "", raw ? "?q=" + encodeURIComponent(raw) : location.pathname);
+  };
+  f.addEventListener("input", run);
+  addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== f) { e.preventDefault(); f.focus(); } if (e.key === "Escape" && document.activeElement === f) { f.value = ""; run(); } });
+  const q0 = new URLSearchParams(location.search).get("q");
+  if (q0) f.value = q0;
+  run();
+}
+</script>
+</body>
+</html>

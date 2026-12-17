@@ -1,6 +1,7 @@
 // Everything listed on the home page comes from this list.
 // To add a file: put it in the right folder, then add one entry below.
-//   kind: "guide", "notes", "sheet" (shown as an image) or "file" (any other download or link)
+//   kind: "guide", "notes", "links", "sheet" (shown as an image) or "file" (any other download or link)
+// Reference websites live in references.js.
 //   href: path inside this repo, or a full https:// link
 window.MATERIALS = [
   {
@@ -16,6 +17,13 @@ window.MATERIALS = [
     href: "notes/offline-searchable-notes.html",
     desc: "Every lecture slide as text, with search and section filters. Works offline once saved.",
     tags: "slides lecture search"
+  },
+  {
+    kind: "links",
+    title: "Reference websites",
+    href: "references/",
+    desc: "Textbook, free lessons, property data and a checked page for every topic, grouped by guide section.",
+    tags: "links websites doitpoms aflow nist mit wikipedia textbook carter norton"
   },
   { kind: "sheet", title: "Mechanical response triangle", href: "sheets/01-mechanical-response-triangle.jpg", tags: "elastic plastic viscous maxwell kelvin-voigt bingham" },
   { kind: "sheet", title: "Introduction and bonding", href: "sheets/02-intro-and-bonding.jpg", tags: "definitions transport ashby" },

@@ -107,3 +107,19 @@ nav.toc a.on { background: var(--accent); color: #fff; }
   .doc h2 { break-after: avoid; }
   .doc table, .katex-display { break-inside: avoid; }
 }
+
+/* reference websites page */
+.hero .back { margin: 0 0 6px; font-size: .92rem; opacity: .9; }
+.card.ref em { font-style: normal; font-size: .82rem; color: var(--muted); }
+.toguide { font-size: .82rem; font-weight: 400; margin-left: 8px; }
+.reflist { display: flex; flex-direction: column; gap: 10px; }
+.ref-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px 18px; align-items: start; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; }
+.ref-row[hidden], .refsec[hidden], [hidden] { display: none !important; }
+.ref-topic { display: flex; flex-direction: column; gap: 2px; }
+.ref-topic span { color: var(--muted); font-size: .92rem; }
+.ref-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.ref-links .chip { font-size: .88rem; padding: 6px 12px; }
+.ref-links small { color: var(--muted); margin-left: 3px; }
+.tips { padding-left: 20px; }
+.tips li { margin: 6px 0; max-width: 80ch; }
+@media (max-width: 680px) { .ref-row { grid-template-columns: 1fr; } }
