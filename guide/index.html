@@ -342,7 +342,11 @@ $$\dot\varepsilon_{ss}=A\,\sigma^n\,d^{-p}\exp\!\left(-\frac{Q}{RT}\right)$$
     for (const h of secs) if (h.getBoundingClientRect().top < 120) cur = h;
     links.forEach(a => {
       const on = cur && a.hash === "#" + cur.id;
-      if (on && !a.classList.contains("on")) a.scrollIntoView({ block: "nearest", inline: "center" });
+      if (on && !a.classList.contains("on")) {
+        // scroll only the section bar sideways; scrollIntoView here also moved the whole page
+        const box = a.parentElement, ar = a.getBoundingClientRect(), br = box.getBoundingClientRect();
+        box.scrollLeft += (ar.left - br.left) - (box.clientWidth - ar.width) / 2;
+      }
       a.classList.toggle("on", on);
     });
     document.getElementById("top").classList.toggle("show", scrollY > 600);
