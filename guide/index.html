@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATE 4422 Ceramics Final Study Guide</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="sub" style="margin:0 0 4px"><a href="../">&larr; All materials</a></p>
+    <h1>MATE 4422 Ceramics Final Study Guide</h1>
+    <nav class="toc">
+      <a href="#last-hour">Last hour summary</a>
+      <a href="#s1">1. Mechanical response</a>
+      <a href="#s2">2. Bonding and properties</a>
+      <a href="#s3">3. Structures and defects</a>
+      <a href="#s4">4. Advanced ceramics</a>
+      <a href="#s5">5. Fracture, Weibull, creep</a>
+      <a href="#s6">6. Traps and why answers</a>
+      <a href="#s7">7. References</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="doc">
+
+<p>This guide condenses the 19-page open-notes reference into topics, equations and worked problem types.</p>
+
+<h2 id="last-hour">Last hour summary</h2>
+<p>If you read one page, read this one: the formulas below cover nearly every calculation on the topic list.</p>
+<table>
+<thead><tr><th>Question asks for</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Ionic vs covalent</td><td>%IC from electronegativity difference</td></tr>
+<tr><td>Coordination number</td><td>Radius ratio \(r_C/r_A\) (Pauling rule 1)</td></tr>
+<tr><td>Does a structure balance?</td><td>Bond strength \(S = Z/CN\) sums to anion charge (rule 2)</td></tr>
+<tr><td>Density from structure</td><td>\(n'\) formula units per cell, cell volume from ionic radii</td></tr>
+<tr><td>Defect count</td><td>Boltzmann with \(Q/2kT\) for Schottky or Frenkel pairs</td></tr>
+<tr><td>Dopant charge balance</td><td>Kröger-Vink: sites, mass and charge all balance</td></tr>
+<tr><td>Flexural strength</td><td>3-point or 4-point bend formula</td></tr>
+<tr><td>Critical flaw or stress</td><td>\(K_{Ic} = Y\sigma\sqrt{\pi a}\)</td></tr>
+<tr><td>Design stress or size effect</td><td>Weibull</td></tr>
+<tr><td>Activation energy</td><td>Arrhenius ratio at two temperatures</td></tr>
+</tbody>
+</table>
+
+$$\%IC = \left[1-\exp\!\left(-\tfrac{(X_A-X_B)^2}{4}\right)\right]\times 100$$
+$$\rho = \frac{n'\left(\sum A_C+\sum A_A\right)}{V_C\,N_A}$$
+$$n_s = N\exp\!\left(-\frac{Q_s}{2kT}\right)$$
+$$\sigma_{3pt}=\frac{3FL}{2bd^2}\qquad \sigma_{4pt}=\frac{3Fa}{bd^2}\;(a=\text{support-to-load distance})$$
+$$K_{Ic}=Y\sigma_f\sqrt{\pi a}$$
+$$P_f = 1-\exp\!\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right]\qquad \frac{\sigma_2}{\sigma_1}=\left(\frac{V_1}{V_2}\right)^{1/m}$$
+$$Q=\frac{R\ln(\dot\varepsilon_2/\dot\varepsilon_1)}{1/T_1-1/T_2}$$
+
+<p><strong>Constants:</strong> \(k = 8.617\times10^{-5}\) eV/K \(= 1.381\times10^{-23}\) J/K; \(R = 8.314\) J/(mol·K); \(N_A = 6.022\times10^{23}\); \(e = 1.602\times10^{-19}\) C; \(hc = 1240\) eV·nm; \(L_0 = 2.44\times10^{-8}\) W·Ω/K²; 1 eV/atom = 96.5 kJ/mol; 10 P = 1 Pa·s.</p>
+<p><strong>Radius ratio limits:</strong> below 0.155 CN 2; 0.155 to 0.225 CN 3; 0.225 to 0.414 CN 4; 0.414 to 0.732 CN 6; 0.732 to 1.0 CN 8; 1.0 and up CN 12.</p>
+<p><strong>Glass viscosity points (Pa·s):</strong> melting 10, working \(10^3\), softening \(4\times10^6\), annealing \(10^{12}\), strain \(3\times10^{13}\).</p>
+<p><strong>Five traps:</strong></p>
+<ol>
+<li>Temperatures in kelvin for every exponential, and creep onset at about 0.4 to 0.5 \(T_m\) in kelvin.</li>
+<li>Schottky and Frenkel use \(2kT\), a single vacancy type uses \(kT\).</li>
+<li>Bend test \(d\) is the height in the load direction and it is squared.</li>
+<li>Weibull \(m\) high means less scatter, so the design stress is closer to \(\sigma_0\).</li>
+<li>Ceramics are about 10 times stronger in compression than tension, because flaws only grow under tension.</li>
+</ol>
+
+<h2 id="s1">1. Mechanical response triangle</h2>
+<p>Every material response sits on a triangle with elastic, plastic and viscous corners; most exam questions ask you to name the mode from a strain-time curve, then write its equation. See also the <a href="../sheets/01-mechanical-response-triangle.jpg">mechanical response triangle sheet</a>.</p>
+<table>
+<thead><tr><th>Mode</th><th>What you see</th><th>Model</th></tr></thead>
+<tbody>
+<tr><td>Elastic</td><td>Instant, fully recovered strain</td><td>Spring, \(\sigma = E\varepsilon\)</td></tr>
+<tr><td>Plastic</td><td>Permanent strain only above \(\sigma_y\), rate independent</td><td>Slider</td></tr>
+<tr><td>Viscous</td><td>Permanent strain that grows with time, any stress</td><td>Dashpot, \(\tau = \eta\dot\gamma\)</td></tr>
+<tr><td>Viscoelastic (Maxwell)</td><td>Instant jump, then steady flow; stress relaxes</td><td>Spring and dashpot in series</td></tr>
+<tr><td>Viscoelastic (Kelvin-Voigt)</td><td>Delayed strain that fully recovers</td><td>Spring and dashpot in parallel</td></tr>
+<tr><td>Viscoplastic (Bingham)</td><td>No flow until a yield stress, then viscous</td><td>Slider and dashpot</td></tr>
+<tr><td>Elasto-visco-plastic</td><td>All three</td><td>Spring + Bingham element</td></tr>
+</tbody>
+</table>
+<p><strong>Elastic</strong></p>
+$$\sigma=E\varepsilon\qquad \tau=G\gamma\qquad G=\frac{E}{2(1+\nu)}\qquad U=\frac{\sigma^2}{2E}$$
+<p><strong>Plastic</strong> (rare in ceramics at room temperature because few slip systems and strong directional bonds):</p>
+$$\tau_{RSS}=\sigma\cos\phi\cos\lambda\qquad U_r=\frac{\sigma_y^2}{2E}$$
+<p><strong>Viscous</strong></p>
+$$\tau=\eta\dot\gamma\;(\text{Newtonian})\qquad \tau=K\dot\gamma^{\,n}\;(n<1\ \text{shear thinning},\ n>1\ \text{thickening})$$
+$$\eta=\eta_0\exp\!\left(\frac{Q}{RT}\right)\qquad \log\eta=A+\frac{B}{T-T_0}\;(\text{VFT})$$
+<p><strong>Viscoelastic</strong></p>
+$$\text{Maxwell: }\sigma(t)=\sigma_0e^{-t/\tau_r},\ \tau_r=\frac{\eta}{G}\qquad \text{Kelvin-Voigt: }\varepsilon(t)=\frac{\sigma_0}{E}\left(1-e^{-t/\tau}\right)$$
+<p>Dynamic tests: \(E'\) is the stored (elastic) part, \(E''\) the lost (viscous) part, and \(\tan\delta = E''/E'\).</p>
+<p><strong>Worked approach, glass annealing.</strong> At the annealing point \(\eta = 10^{12}\) Pa·s, and with \(G \approx 30\) GPa for soda-lime glass, \(\tau_r = \eta/G \approx 10^{12}/(3\times10^{10}) \approx 33\) s. Residual stress relaxes in minutes, which is why annealing holds near this point. At the strain point (\(3\times10^{13}\) Pa·s) \(\tau_r\) is about 30 times longer, so stress is effectively frozen in.</p>
+<p><strong>Bingham and elasto-visco-plastic</strong></p>
+$$\dot\varepsilon=\frac{\dot\sigma}{E}+\frac{\langle\sigma-\sigma_y\rangle}{\eta}\qquad \langle x\rangle=x\ \text{if}\ x>0,\ \text{else}\ 0$$
+<p>Clay pastes and slurries behave as Bingham materials: they hold shape until pushed past a yield stress, which is what makes them formable.</p>
+
+<h2 id="s2">2. Bonding and properties</h2>
+<p>Ceramics are mixed ionic-covalent solids, and the bond type explains their high melting points, hardness, brittleness and low electrical conductivity.</p>
+<p><strong>Crystal vs glass:</strong> a crystal has long-range order, a sharp melting point and a volume step at \(T_m\); a glass has only short-range order and a gradual change in slope at \(T_g\).</p>
+<p><strong>Percent ionic character</strong> (Pauling electronegativities as in Callister):</p>
+<table>
+<thead><tr><th>Compound</th><th>\(\Delta X\)</th><th>%IC</th></tr></thead>
+<tbody>
+<tr><td>CaF₂</td><td>3.0</td><td>89</td></tr>
+<tr><td>MgO</td><td>2.3</td><td>73</td></tr>
+<tr><td>NaCl</td><td>2.1</td><td>67</td></tr>
+<tr><td>Al₂O₃</td><td>2.0</td><td>63</td></tr>
+<tr><td>SiO₂</td><td>1.7</td><td>51</td></tr>
+<tr><td>Si₃N₄</td><td>1.2</td><td>30</td></tr>
+<tr><td>SiC</td><td>0.7</td><td>12</td></tr>
+</tbody>
+</table>
+<p>More covalent means more directional bonds, lower coordination numbers and harder, stiffer solids (SiC, Si₃N₄).</p>
+<p><strong>Electrical conduction</strong></p>
+$$\sigma_{el}=\sum_i n_i\,|Z_i|\,e\,\mu_i$$
+<ul>
+<li><strong>Insulators:</strong> Al₂O₃, SiO₂ (wide band gap, no free carriers).</li>
+<li><strong>Ionic conductors:</strong> YSZ (oxygen vacancies, oxygen sensors and SOFCs) and sodium beta-alumina (Na⁺ in open planes, the Na-S battery near 300 °C).</li>
+<li><strong>Metallic ceramics:</strong> ReO₃ (about \(10^7\) S/m), TiN, TiC.</li>
+<li><strong>Semiconductors:</strong> SiC, doped oxides such as p-type Cu₂O.</li>
+</ul>
+$$\mathrm{Y_2O_3}\xrightarrow{\mathrm{ZrO_2}}2\mathrm{Y}_{\mathrm{Zr}}'+V_{\mathrm{O}}^{\bullet\bullet}+3\mathrm{O}_{\mathrm{O}}^{x}$$
+<p><strong>Thermal conduction:</strong> metals carry heat with electrons (Wiedemann-Franz), ceramics with phonons.</p>
+$$\kappa_e=L_0\,\sigma\,T\qquad \kappa_{ph}=\tfrac13\,C_v\,v\,\ell$$
+<p>Worked check: alumina has \(\sigma\) around \(10^{-12}\) S/m, so Wiedemann-Franz gives \(\kappa_e\) near \(10^{-11}\) W/(m·K), yet measured \(\kappa\) is about 30 W/(m·K). Phonons carry nearly all of it. Light atoms, strong bonds and simple, pure crystals give long phonon paths (diamond, SiC, AlN, BeO); pores, grain boundaries and impurities scatter phonons.</p>
+<p><strong>Thermal shock resistance</strong></p>
+$$\Delta T_c\approx\frac{\sigma_f(1-\nu)}{E\,\alpha}$$
+<p>High strength, low stiffness and low expansion win: fused silica and Si₃N₄ survive quenching, while soda-lime glass does not. Fast cooling puts the surface in tension, which is the dangerous case.</p>
+<p><strong>Bioceramics</strong></p>
+<table>
+<thead><tr><th>Class</th><th>Examples</th><th>Behavior in the body</th></tr></thead>
+<tbody>
+<tr><td>Bioinert</td><td>Alumina, zirconia</td><td>Thin fibrous capsule, no bonding (hip heads)</td></tr>
+<tr><td>Bioactive</td><td>Hydroxyapatite Ca₁₀(PO₄)₆(OH)₂, 45S5 Bioglass</td><td>Bonds directly to bone</td></tr>
+<tr><td>Resorbable</td><td>β-TCP Ca₃(PO₄)₂</td><td>Dissolves and is replaced by bone</td></tr>
+</tbody>
+</table>
+<p>Ca/P ratio: hydroxyapatite 1.67, tricalcium phosphate 1.50. Lower Ca/P dissolves faster.</p>
+
+<h2 id="s3">3. Structures, silicates, glasses and defects</h2>
+<p>Ceramic structures follow from two rules of thumb: cations want as many anion neighbors as fit (radius ratio), and every structure must stay charge neutral locally (bond strength).</p>
+<p><strong>Pauling's rules</strong></p>
+<ol>
+<li><strong>Radius ratio</strong> sets the cation CN (limits in the Last hour summary). Checks: NaCl 0.102/0.181 = 0.56, CN 6. CsCl 0.170/0.181 = 0.94, CN 8. SiO₂ 0.040/0.140 = 0.29, CN 4. Al₂O₃ 0.053/0.140 = 0.38 predicts CN 4, but Al is CN 6 (the classic exception, partly covalent).</li>
+<li><strong>Electrostatic valence:</strong> \(S = Z/CN\) per bond; bonds reaching each anion sum to its charge. Silica: \(S = 4/4 = 1\), two Si per O gives 2. MgO: \(S = 2/6\), six Mg per O gives 2. BaTiO₃: each O sees 2 Ti (2/3 each) and 4 Ba (1/6 each) = 2.</li>
+<li><strong>Sharing:</strong> corners are most stable, then edges, then faces, because shared edges and faces bring cations closer. SiO₄ tetrahedra share only corners.</li>
+<li>High-charge, low-CN cations avoid sharing anything with each other.</li>
+<li>Parsimony: few kinds of sites in one structure.</li>
+</ol>
+<p>For a compound \(A_mX_n\), \(m\cdot CN_A = n\cdot CN_X\). Example: Al₂O₃, \(2\times6 = 3\times CN_O\), so O is CN 4.</p>
+<p><strong>Silicates</strong> (more shared corners means lower O:Si):</p>
+<table>
+<thead><tr><th>Type</th><th>Unit</th><th>O:Si</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Island (ortho)</td><td>SiO₄⁴⁻</td><td>4</td><td>Forsterite Mg₂SiO₄</td></tr>
+<tr><td>Pair (pyro)</td><td>Si₂O₇⁶⁻</td><td>3.5</td><td>Åkermanite</td></tr>
+<tr><td>Ring or single chain</td><td>SiO₃²⁻</td><td>3</td><td>Beryl, pyroxenes</td></tr>
+<tr><td>Double chain</td><td>Si₄O₁₁⁶⁻</td><td>2.75</td><td>Amphiboles</td></tr>
+<tr><td>Sheet</td><td>Si₂O₅²⁻</td><td>2.5</td><td>Kaolinite, mica, talc</td></tr>
+<tr><td>Framework</td><td>SiO₂</td><td>2</td><td>Quartz, feldspars</td></tr>
+</tbody>
+</table>
+<p>Silica polymorphs: quartz to tridymite at 870 °C, to cristobalite at 1470 °C, melts at 1710 °C; the α to β quartz change at 573 °C is displacive (fast, small volume jump that cracks fired bodies).</p>
+$$\mathrm{Al_2(Si_2O_5)(OH)_4}\xrightarrow{\ \sim 550\,^{\circ}\mathrm{C}\ }\mathrm{Al_2O_3\cdot 2SiO_2}+2\mathrm{H_2O}$$
+<p><strong>Glasses</strong></p>
+<ul>
+<li><strong>Formers</strong> (build the network): SiO₂, B₂O₃, P₂O₅, GeO₂.</li>
+<li><strong>Modifiers</strong> (break bridges, lower viscosity and \(T_g\), raise expansion): Na₂O, K₂O, CaO, MgO.</li>
+<li><strong>Intermediates</strong> (can join or modify): Al₂O₃, TiO₂, PbO, ZnO.</li>
+</ul>
+$$\mathrm{Na_2O}+\equiv\mathrm{Si{-}O{-}Si}\equiv\ \rightarrow\ 2\,(\equiv\mathrm{Si{-}O^{-}}\ \mathrm{Na^{+}})$$
+<p>Expansion coefficients (\(10^{-6}\)/K): fused silica 0.4, borosilicate 3.3, soda-lime 9.0.</p>
+<p><strong>Carbon:</strong> diamond (sp³, hardest, top thermal conductor), graphite (sp² sheets, lubricant, conducts in-plane), plus fullerenes, nanotubes and graphene.</p>
+<p><strong>Binary and ternary structures</strong></p>
+<table>
+<thead><tr><th>Structure</th><th>Example</th><th>CN cation:anion</th><th>Anion array and site filling</th></tr></thead>
+<tbody>
+<tr><td>Rock salt</td><td>NaCl, MgO, FeO</td><td>6:6</td><td>FCC, all octahedral</td></tr>
+<tr><td>CsCl</td><td>CsCl</td><td>8:8</td><td>Simple cubic, cube center</td></tr>
+<tr><td>Fluorite</td><td>CaF₂, UO₂, ZrO₂</td><td>8:4</td><td>Cations FCC, anions fill all tetrahedral</td></tr>
+<tr><td>Zinc blende</td><td>ZnS, β-SiC, GaAs</td><td>4:4</td><td>FCC, half tetrahedral</td></tr>
+<tr><td>Wurtzite</td><td>ZnO, AlN</td><td>4:4</td><td>HCP, half tetrahedral</td></tr>
+<tr><td>Corundum</td><td>Al₂O₃</td><td>6:4</td><td>HCP, two thirds octahedral</td></tr>
+<tr><td>Perovskite</td><td>BaTiO₃</td><td>A 12, B 6</td><td>Ba and O form FCC, Ti in octahedral center</td></tr>
+<tr><td>Cuprite</td><td>Cu₂O</td><td>2:4</td><td>O BCC, Cu linear</td></tr>
+</tbody>
+</table>
+<p>GaAs: \(E_g = 1.42\) eV, so \(\lambda = 1240/1.42 = 873\) nm (infrared LED). BaTiO₃ is ferroelectric below its Curie point near 120 °C.</p>
+<p><strong>Theoretical density</strong></p>
+$$\rho=\frac{n'\left(\sum A_C+\sum A_A\right)}{V_C\,N_A}$$
+<p>Worked: NaCl has \(n' = 4\) and \(a = 2(r_{Na}+r_{Cl}) = 2(0.102+0.181) = 0.566\) nm, so \(V_C = 1.81\times10^{-22}\) cm³ and \(\rho = 4(22.99+35.45)/(1.81\times10^{-22}\times6.022\times10^{23}) = 2.14\) g/cm³.</p>
+<p><strong>Point defects and Kröger-Vink</strong></p>
+<p>Notation: main symbol = what sits there (V for vacancy), subscript = normal site, superscript = charge relative to that site (\(\bullet\) positive, \('\) negative, \(x\) neutral). Every equation balances sites, mass and charge.</p>
+$$\text{Schottky: }\ \varnothing\rightarrow V_{\mathrm{Na}}'+V_{\mathrm{Cl}}^{\bullet}\qquad \text{Frenkel: }\ \mathrm{Ag_{Ag}^{x}}\rightarrow \mathrm{Ag}_i^{\bullet}+V_{\mathrm{Ag}}'$$
+$$\mathrm{CaCl_2}\xrightarrow{\mathrm{NaCl}}\mathrm{Ca}_{\mathrm{Na}}^{\bullet}+V_{\mathrm{Na}}'+2\mathrm{Cl}_{\mathrm{Cl}}^{x}$$
+$$2\mathrm{MgO}\xrightarrow{\mathrm{Al_2O_3}}2\mathrm{Mg}_{\mathrm{Al}}'+V_{\mathrm{O}}^{\bullet\bullet}+2\mathrm{O}_{\mathrm{O}}^{x}\qquad \mathrm{Al_2O_3}\xrightarrow{\mathrm{MgO}}2\mathrm{Al}_{\mathrm{Mg}}^{\bullet}+V_{\mathrm{Mg}}''+3\mathrm{O}_{\mathrm{O}}^{x}$$
+$$\tfrac12\mathrm{O_2}\xrightarrow{\mathrm{Cu_2O}}\mathrm{O}_{\mathrm{O}}^{x}+2V_{\mathrm{Cu}}'+2h^{\bullet}\quad(\text{p-type})$$
+<p><strong>Defect concentration:</strong> \(n = N\exp(-Q/kT)\) for one defect type, \(n = N\exp(-Q/2kT)\) for a Schottky or Frenkel pair.</p>
+<p>Worked: NaCl Schottky, \(Q = 2.3\) eV, \(T = 900\) K. \(N = N_A\rho/(A_{Na}+A_{Cl}) = 6.022\times10^{23}\times2.165/58.44 = 2.23\times10^{22}\) cm⁻³. Then \(2kT = 0.155\) eV, \(Q/2kT = 14.8\), so \(n = 2.23\times10^{22}\times3.6\times10^{-7} = 8.1\times10^{15}\) cm⁻³.</p>
+
+<h2 id="s4">4. Advanced ceramics</h2>
+<p>Advanced (technical) ceramics are high-purity, controlled-microstructure materials chosen for one standout property: strength at temperature, wear, electrical function, ion transport or biocompatibility.</p>
+<p><strong>Main challenges:</strong> brittleness and low \(K_{Ic}\), wide strength scatter (Weibull), cost of pure powders and sintering, and difficulty machining after firing.</p>
+<p><strong>Transformation toughening (zirconia):</strong> Y₂O₃ keeps ZrO₂ tetragonal at room temperature. Stress at a crack tip triggers tetragonal to monoclinic, with about 4% volume expansion, which squeezes the crack shut. Y-TZP reaches \(K_{Ic}\) near 8 to 10 MPa√m.</p>
+<p><strong>Typical properties</strong> (approximate room-temperature values, check a datasheet for exact numbers):</p>
+<table>
+<thead><tr><th>Material</th><th>E (GPa)</th><th>Flexural strength (MPa)</th><th>\(K_{Ic}\) (MPa√m)</th><th>Known for</th></tr></thead>
+<tbody>
+<tr><td>Porcelain</td><td>70</td><td>70 to 100</td><td>about 1.2</td><td>Insulators, sanitaryware</td></tr>
+<tr><td>Al₂O₃ (99.5%)</td><td>370</td><td>300 to 400</td><td>4</td><td>Workhorse, wear, insulators</td></tr>
+<tr><td>Y-TZP</td><td>205</td><td>900 to 1200</td><td>8 to 10</td><td>Toughest oxide, implants</td></tr>
+<tr><td>SiC</td><td>410</td><td>400 to 550</td><td>3 to 4</td><td>Hard, high κ, armor, seals</td></tr>
+<tr><td>Si₃N₄</td><td>310</td><td>700 to 1000</td><td>6 to 7</td><td>Thermal shock, bearings</td></tr>
+<tr><td>B₄C</td><td>450</td><td>350 to 450</td><td>3</td><td>Very hard, light armor</td></tr>
+</tbody>
+</table>
+<p><strong>Electronic ceramics</strong></p>
+<ul>
+<li><strong>Dielectrics and ferroelectrics:</strong> BaTiO₃ capacitors (high permittivity near its Curie point).</li>
+<li><strong>Piezoelectrics:</strong> PZT for sensors, actuators, ultrasound.</li>
+<li><strong>Magnetic:</strong> ferrites for transformer cores.</li>
+<li><strong>Ionic:</strong> YSZ oxygen sensors and fuel cells.</li>
+<li><strong>Others:</strong> ZnO varistors, NTC thermistors, AlN and BeO substrates (insulating but thermally conductive).</li>
+</ul>
+<p><strong>Battery cathodes</strong></p>
+<table>
+<thead><tr><th>Cathode</th><th>Structure</th><th>Trade-off</th></tr></thead>
+<tbody>
+<tr><td>LiCoO₂, NMC</td><td>Layered</td><td>High energy; cobalt cost and thermal risk</td></tr>
+<tr><td>LiMn₂O₄</td><td>Spinel</td><td>Cheap, good power; manganese dissolution</td></tr>
+<tr><td>LiFePO₄ (LFP)</td><td>Olivine</td><td>Safe, long life; lower voltage (about 3.4 V)</td></tr>
+<tr><td>Na-ion layered oxides, Prussian blue</td><td>Layered or open framework</td><td>Cheap, abundant sodium; lower energy density</td></tr>
+</tbody>
+</table>
+<p><strong>Solid lubricants</strong> (see the <a href="../sheets/08-solid-lubricants.jpg">solid lubricants sheet</a>)</p>
+<table>
+<thead><tr><th>Lubricant</th><th>Why it slides</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>Graphite</td><td>Weak bonds between sp² sheets</td><td>Needs adsorbed moisture; poor in vacuum</td></tr>
+<tr><td>MoS₂</td><td>Weak van der Waals between S-Mo-S layers</td><td>Best in vacuum or dry air; oxidizes above about 350 °C in air</td></tr>
+<tr><td>h-BN</td><td>Layered like graphite, insulating</td><td>Works to high temperature in air</td></tr>
+<tr><td>Talc</td><td>Sheet silicate with weak interlayer bonds</td><td>Soft, low-load uses</td></tr>
+</tbody>
+</table>
+
+<h2 id="s5">5. Testing, fracture, Weibull and creep</h2>
+<p>Ceramics are tested in bending, not tension, and their strength is set by the largest flaw, so every calculation here links stress, flaw size and probability.</p>
+<p><strong>Bend tests</strong> (rectangular bar, width \(b\), height \(d\), span \(L\), load \(F\)):</p>
+$$\sigma_{3pt}=\frac{3FL}{2bd^2}\qquad \sigma_{4pt}=\frac{3Fa}{bd^2}\qquad \sigma_{\text{quarter}}=\frac{3FL}{4bd^2}\qquad \sigma_{\text{third}}=\frac{FL}{bd^2}$$
+<p>Round bar in 3-point bending: \(\sigma = FL/(\pi R^3)\).</p>
+<p>Worked: \(b = 4\) mm, \(d = 3\) mm, \(L = 40\) mm, \(F = 200\) N. Three-point gives \(3(200)(40)/(2\times4\times9) = 333\) MPa. Quarter-point four-point gives \(24000/144 = 167\) MPa for the same load. Four-point puts a larger volume at peak stress, so it reads lower strength (more flaws sampled).</p>
+<p><strong>Fracture toughness</strong></p>
+$$K_{Ic}=Y\sigma_f\sqrt{\pi a}\qquad a_c=\frac{1}{\pi}\left(\frac{K_{Ic}}{Y\sigma}\right)^2$$
+<p>Worked: alumina with \(K_{Ic} = 4\) MPa√m at \(\sigma = 340\) MPa and \(Y = 1\) gives \(a_c = (4/340)^2/\pi = 44\) µm. Flaws larger than that fail. Use \(a\) for a surface crack and half-length for an internal one.</p>
+<p><strong>Tension vs compression:</strong> compressive strength is roughly 10 times tensile, because compression closes cracks while tension opens the worst one.</p>
+<p><strong>Porosity and grain size</strong></p>
+$$\sigma_{fs}=\sigma_0\,e^{-nP}\qquad E=E_0\left(1-1.9P+0.9P^2\right)\qquad \sigma\propto d^{-1/2}$$
+<p>Pores reduce the load-bearing area and act as flaws; finer grains mean smaller flaws.</p>
+<p><strong>Weibull statistics</strong> (see the <a href="../sheets/06-mechanical-properties-weibull.jpg">Weibull sheet</a>)</p>
+$$P_f=1-\exp\!\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right]$$
+$$\ln\ln\!\left(\frac{1}{1-P_f}\right)=m\ln\sigma-m\ln\sigma_0\qquad P_{f,i}\approx\frac{i-0.5}{N}$$
+<p>Plot \(\ln\ln(1/(1-P_f))\) against \(\ln\sigma\): the slope is \(m\), and \(\sigma_0\) is where the line crosses zero (\(P_f = 63.2\%\)). Typical \(m\): ceramics 5 to 20, metals near 100.</p>
+$$\sigma_{design}=\sigma_0\left[-\ln(1-P_f)\right]^{1/m}\qquad \frac{\sigma_2}{\sigma_1}=\left(\frac{V_1}{V_2}\right)^{1/m}$$
+<p>Worked: \(\sigma_0 = 300\) MPa, allowed \(P_f = 10^{-6}\). With \(m = 10\), \(\sigma = 300\times(10^{-6})^{0.1} = 75\) MPa. With \(m = 100\), \(\sigma = 261\) MPa. Size effect: a part 8 times larger with \(m = 10\) keeps \((1/8)^{0.1} = 0.81\) of the strength.</p>
+<p><strong>Brittle to ductile transition:</strong> ceramics gain some plasticity only at very high temperature (about 1700 °C for MgO, about 2000 °C for SiC), when more slip systems activate.</p>
+<p><strong>Creep</strong> starts near 0.4 to 0.5 \(T_m\) in kelvin. Al₂O₃ melts at 2345 K, so creep matters above about 1170 K (about 900 °C). See the <a href="../sheets/07-anelastic-properties-and-creep.jpg">anelastic properties and creep sheet</a>.</p>
+$$\dot\varepsilon_{ss}=A\,\sigma^n\,d^{-p}\exp\!\left(-\frac{Q}{RT}\right)$$
+<table>
+<thead><tr><th>Mechanism</th><th>n</th><th>p</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Nabarro-Herring</td><td>1</td><td>2</td><td>Diffusion through grains, high T</td></tr>
+<tr><td>Coble</td><td>1</td><td>3</td><td>Diffusion along grain boundaries, finer grains</td></tr>
+<tr><td>Dislocation (power law)</td><td>3 to 8</td><td>0</td><td>High stress</td></tr>
+<tr><td>Grain boundary sliding</td><td>about 2</td><td>1 to 3</td><td>Glassy boundary phases make it worse</td></tr>
+</tbody>
+</table>
+<p>Stages: primary (rate falls), secondary (steady, used in design), tertiary (rate rises to rupture).</p>
+<p>Worked: the steady creep rate rises 30 times from 1200 K to 1300 K. \(Q = 8.314\times\ln 30/(1/1200-1/1300) = 28.3/(6.41\times10^{-5}) \approx 440\) kJ/mol. Large grains and no glassy phase resist creep.</p>
+
+<h2 id="s6">6. Traps and short why answers</h2>
+<p>Most lost points on a ceramics final come from units and from explanations that skip the mechanism, so check these before you hand in.</p>
+<p><strong>Calculation traps</strong></p>
+<ul>
+<li>Convert °C to K before any exponential or homologous temperature.</li>
+<li>Use \(kT\) in eV with \(Q\) in eV, and \(RT\) in J/mol with \(Q\) in J/mol. 1 eV/atom = 96.5 kJ/mol.</li>
+<li>Ionic radii in nm, then convert the cell volume to cm³ (1 nm³ = \(10^{-21}\) cm³) for density in g/cm³.</li>
+<li>Count \(n'\) formula units per cell, not atoms: rock salt and zinc blende 4, CsCl 1, fluorite 4, perovskite 1.</li>
+<li>Bend formulas: \(d\) is squared and is the dimension along the load.</li>
+<li>Weibull: use \(1-P_f\) inside the log, and \(\sigma_0\) is the 63.2% failure stress, not the mean.</li>
+<li>Kröger-Vink: charge is relative to the site, so Ca²⁺ on an Na⁺ site is a single \(\bullet\).</li>
+</ul>
+<p><strong>Why answers</strong> (one or two sentences each)</p>
+<ul>
+<li><strong>Why are ceramics brittle?</strong> Ionic and covalent bonds give few slip systems and like-charge repulsion blocks slip, so cracks grow before dislocations can blunt them.</li>
+<li><strong>Why is strength so scattered?</strong> Strength depends on the largest flaw, and flaw size varies from part to part.</li>
+<li><strong>Why are big parts weaker?</strong> A larger stressed volume is more likely to hold a large flaw.</li>
+<li><strong>Why does four-point read lower than three-point?</strong> More material sits at the peak stress, so more flaws are sampled.</li>
+<li><strong>Why does porosity hurt?</strong> Pores cut the load-bearing area and concentrate stress.</li>
+<li><strong>Why does zirconia resist cracking?</strong> The tetragonal to monoclinic change at the crack tip expands about 4% and clamps the crack.</li>
+<li><strong>Why can an electrical insulator like AlN conduct heat well?</strong> Phonons carry the heat, and pure, simple, light-atom crystals (diamond, SiC, AlN) conduct heat well by phonons; pores and impurities lower it.</li>
+<li><strong>Why add Na₂O to silica?</strong> It breaks Si-O-Si bridges, which lowers the working temperature and makes glass formable, at the cost of higher expansion and lower durability.</li>
+<li><strong>Why does fine grain size help strength but hurt creep?</strong> Small grains mean small flaws, but more grain boundary area speeds diffusion creep (Coble).</li>
+</ul>
+
+<h2 id="s7">7. Reference websites and sources</h2>
+<p>The clickable list of checked websites is Section 7 of the MATE4422_Final_Reference PDF; the names below tell you what to open for each topic.</p>
+<table>
+<thead><tr><th>Topic</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><td>Whole course</td><td>Carter and Norton, Ceramic Materials: Science and Engineering (ch. 4, 6, 7, 11, 16 to 18, 30, 31, 35); Cal Poly library MATE guide for ASM Handbooks and MatWeb</td></tr>
+<tr><td>Free lessons on most topics</td><td>DoITPoMS (Cambridge): ceramics, thermal and electrical conductivity, fuel cell electrolytes, dielectrics, piezoelectrics, ferroelectrics, beam bending, brittle fracture, creep</td></tr>
+<tr><td>Property values</td><td>NIST Ceramics Data Portal; CoorsTek ceramic properties data sheet</td></tr>
+<tr><td>Viscoelasticity, fracture, Weibull, creep</td><td>MIT OCW 3.11 notes (viscoelasticity, fracture mechanics, statistics of fracture, dislocations)</td></tr>
+<tr><td>Glass viscosity and strength</td><td>Lehigh glass properties lectures</td></tr>
+<tr><td>Rheology and DMA</td><td>Anton Paar wiki: thixotropy, DMA basics</td></tr>
+<tr><td>Pauling's rules and silicates</td><td>Tulane EENS 211 pages</td></tr>
+<tr><td>Crystal structures</td><td>AFLOW prototype encyclopedia (rotatable unit cells)</td></tr>
+<tr><td>Point defects</td><td>Kiel defects pages; Wikipedia Kröger-Vink notation</td></tr>
+<tr><td>Cathodes and lubricants</td><td>Battery University BU-205; Sandia solid lubricants slides</td></tr>
+</tbody>
+</table>
+</article>
+</main>
+<footer class="wrap muted"><a href="../">&larr; All materials</a> · Math renders with KaTeX when online; the text still reads offline.</footer>
+</body>
+</html>
